@@ -50,16 +50,20 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Primary"
-      className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-paper-100 border-t border-paper-200 flex"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+      className="sm:hidden fixed inset-x-4 z-30 flex items-center justify-between rounded-full border border-white/15 bg-surface-dark/55 p-1.5 backdrop-blur-xl backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_12px_32px_rgba(0,0,0,0.5)]"
+      style={{ bottom: 'calc(env(safe-area-inset-bottom) + 12px)' }}
     >
       {ITEMS.map((item) => {
-        const active = pathname === item.href;
+        const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
         return (
           <Link
             key={item.href}
             href={item.href}
-            className={`flex-1 flex flex-col items-center gap-0.5 py-2.5 text-[11px] ${active ? 'text-signal-600' : 'text-ink-700'}`}
+            aria-current={active ? 'page' : undefined}
+            className={
+              'flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[11px] font-medium transition-colors ' +
+              (active ? 'bg-white/15 text-signal-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]' : 'text-white/70')
+            }
           >
             {item.icon(active)}
             {item.label}

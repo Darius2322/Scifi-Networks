@@ -4,7 +4,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   return (
     <>
       {children}
-      <div className="h-16 sm:hidden" aria-hidden="true" />
+      <div className="h-24 sm:hidden" aria-hidden="true" />
       <MobileBottomNav />
     </>
   );
