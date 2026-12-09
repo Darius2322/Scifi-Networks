@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { getAppUserSession } from '@/lib/auth/app-session';
 import { getAgentDashboardData } from '@/lib/data/agent';
 import { AgentShell } from '@/components/track/agent-shell';
+import { CheckIcon } from '@/components/marketing/icons';
 
 const VOUCHER_STYLES: Record<string, string> = {
   available: 'bg-status-good/10 text-status-good',
@@ -51,7 +52,7 @@ export default async function AgentDashboardPage() {
             <ul className="mt-3 space-y-2">
               {(agent.responsibilities ?? []).map((r: string) => (
                 <li key={r} className="flex gap-2 text-sm text-ink-800">
-                  <span className="text-signal-500">✓</span>
+                  <CheckIcon className="inline h-4 w-4 text-signal-500" />
                   {r}
                 </li>
               ))}

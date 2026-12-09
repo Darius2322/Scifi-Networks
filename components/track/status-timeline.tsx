@@ -1,3 +1,5 @@
+import { CheckIcon } from '@/components/marketing/icons';
+
 const LABELS: Record<string, string> = {
   submitted: 'Request Submitted',
   pending_review: 'Reviewed',
@@ -37,7 +39,7 @@ export function StatusTimeline({ currentStatus, stages }: { currentStatus: strin
                     : 'bg-paper-200 text-ink-700/60'
                 }`}
               >
-                {isDone ? '✓' : i + 1}
+                {isDone ? <CheckIcon className="h-4 w-4" /> : i + 1}
               </span>
               {i < stages.length - 1 && (
                 <span className={`hidden sm:block h-px flex-1 ${isDone ? 'bg-signal-500' : 'bg-paper-200'}`} />

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRightIcon } from '@/components/marketing/icons';
 
 type Site = { id: string; name: string; network_status: string };
 
@@ -36,7 +37,7 @@ export function StatusStrip({ sites }: { sites: Site[] }) {
           </span>
         ))}
         <Link href="/status" className="ml-auto text-white/70 hover:text-white transition-colors font-medium">
-          View Network Status →
+          View Network Status <ArrowRightIcon className="inline h-3.5 w-3.5 -mt-0.5" />
         </Link>
       </div>
     </div>

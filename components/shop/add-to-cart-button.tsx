@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useCart } from '@/lib/cart-context';
+import { CheckIcon } from '@/components/marketing/icons';
 
 type Product = {
   id: string;
@@ -37,7 +38,7 @@ export function AddToCartButton({ product }: { product: Product }) {
       }}
       className="btn-primary mt-4"
     >
-      {added ? 'Added ✓' : 'Add to cart'}
+      {added ? (<span className="inline-flex items-center gap-1.5">Added <CheckIcon className="h-4 w-4" /></span>) : 'Add to cart'}
     </button>
   );
 }

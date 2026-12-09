@@ -2,6 +2,7 @@ import { redirect, notFound } from 'next/navigation';
 import { getAppUserSession, ADMIN_ROLES } from '@/lib/auth/app-session';
 import { createServiceRoleClient } from '@/lib/supabase/server';
 import { AdminShell } from '@/components/admin/admin-shell';
+import { CheckIcon } from '@/components/marketing/icons';
 
 export default async function AdminAgentDetailPage({ params }: { params: { id: string } }) {
   const session = await getAppUserSession();
@@ -90,7 +91,7 @@ export default async function AdminAgentDetailPage({ params }: { params: { id: s
             <ul className="mt-2 space-y-1.5">
               {(agent.responsibilities ?? []).map((r: string) => (
                 <li key={r} className="text-sm text-ink-800 flex gap-2">
-                  <span className="text-signal-500">✓</span>
+                  <CheckIcon className="inline h-4 w-4 text-signal-500" />
                   {r}
                 </li>
               ))}

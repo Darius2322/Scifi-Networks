@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CartBadge } from '@/components/shop/cart-badge';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 const PRIMARY_NAV = [
   { href: '/', label: 'Home' },
@@ -33,7 +34,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-surface-dark/90 backdrop-blur transition-colors duration-200 ${
+      className={`sticky top-0 z-40 bg-paper-50/80 backdrop-blur-md transition-colors duration-200 ${
         scrolled ? 'border-b border-paper-200' : 'border-b border-paper-200/40'
       }`}
     >
@@ -41,12 +42,12 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-2.5" aria-label="SciFi Networks home">
           <LogoMark />
           <span className="flex flex-col leading-none">
-            <span className="font-display text-[26px] font-bold uppercase tracking-[0.04em] text-white">SciFi</span>
+            <span className="font-display text-[26px] font-bold uppercase tracking-[0.04em] text-ink-950">SciFi</span>
             <span className="mt-0.5 font-display text-[11px] font-medium uppercase tracking-[0.42em] text-signal-600">Networks</span>
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/80">
+        <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink-800">
           {PRIMARY_NAV.map((item) => (
             <Link key={item.href} href={item.href} className="hover:text-signal-600 transition-colors">
               {item.label}
@@ -55,7 +56,8 @@ export function SiteHeader() {
           <SupportMenu />
         </nav>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3">
+          <ThemeToggle />
           <CartBadge />
           <Link href="/get-connected" className="btn-primary !h-10">
             Get Connected
@@ -63,6 +65,7 @@ export function SiteHeader() {
         </div>
 
         <div className="lg:hidden flex items-center gap-1">
+          <ThemeToggle />
           <CartBadge />
           <MobileNav />
         </div>

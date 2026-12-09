@@ -4,6 +4,8 @@ import { SiteFooter } from '@/components/marketing/site-footer';
 import { StatusStrip } from '@/components/marketing/status-strip';
 import { ReviewsSection } from '@/components/marketing/reviews-section';
 import { HeroBackdrop } from '@/components/marketing/hero-backdrop';
+import { HeroScene } from '@/components/marketing/hero-scene';
+import { Reveal } from '@/components/ui/reveal';
 import { HexTiles } from '@/components/marketing/hex-tiles';
 import {
   WifiIcon,
@@ -17,6 +19,7 @@ import {
   HeadsetIcon,
   PinIcon,
   ArrowCircleIcon,
+  ArrowRightIcon,
 } from '@/components/marketing/icons';
 import { getActiveSites, getActivePackages, getPublishedReviews, getSiteSettings } from '@/lib/data/public';
 
@@ -88,44 +91,48 @@ export default async function HomePage() {
       <main>
         {/* HERO */}
         <section className="relative isolate overflow-hidden border-b border-paper-200/50">
-          <HeroBackdrop />
-          <div className="container-page relative flex min-h-[560px] sm:min-h-[640px] flex-col items-center justify-center py-20 text-center">
-            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-white/90">
+          <HeroScene />
+          <div className="container-page relative flex min-h-[720px] sm:min-h-[800px] lg:min-h-[820px] flex-col items-center justify-start pt-14 sm:pt-20 text-center">
+            <p className="animate-fade-up text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-ink-800">
               Connect beyond limits
             </p>
-            <h1 className="mt-5 font-display uppercase leading-[0.95] text-white">
-              <span className="text-[56px] sm:text-[88px] lg:text-[112px] font-light tracking-[0.01em]">Reliable </span>
-              <span className="text-[56px] sm:text-[88px] lg:text-[112px] font-bold tracking-[0.01em]">Internet</span>
-              <span className="mt-1 block text-[22px] sm:text-[30px] font-medium tracking-[0.3em] text-signal-600">
+            <h1 className="mt-5 font-display uppercase leading-[0.95] text-ink-950">
+              <span className="animate-fade-up text-[56px] sm:text-[88px] lg:text-[108px] font-light tracking-[0.01em]" style={{ animationDelay: '90ms' }}>Reliable </span>
+              <span className="animate-fade-up text-[56px] sm:text-[88px] lg:text-[108px] font-bold tracking-[0.01em]" style={{ animationDelay: '180ms' }}>Internet</span>
+              <span className="animate-fade-up mt-1 block text-[20px] sm:text-[28px] font-medium tracking-[0.3em] text-signal-600" style={{ animationDelay: '300ms' }}>
                 Built around you
               </span>
             </h1>
-            <p className="mt-6 max-w-xl text-[15px] sm:text-base leading-relaxed text-white/80">
+            <p className="animate-fade-up mt-5 max-w-xl text-[15px] sm:text-base leading-relaxed text-ink-800" style={{ animationDelay: '400ms' }}>
               Fast, dependable internet for homes and businesses, with straightforward pricing and a support team
               that is local.
             </p>
-            <div className="mt-9 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <div className="animate-fade-up mt-8 flex flex-col sm:flex-row gap-3 w-full sm:w-auto" style={{ animationDelay: '500ms' }}>
               <Link href="/get-connected" className="btn-primary">Get Connected</Link>
-              <Link href="/packages" className="btn-secondary !border-white/50 !text-white hover:!border-signal-400">
-                View Packages
-              </Link>
+              <Link href="/packages" className="btn-secondary">View Packages</Link>
             </div>
-            <a href="#explore" aria-label="Scroll to services" className="mt-10 text-white/70 hover:text-white transition-colors">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
           </div>
+          <a
+            href="#explore"
+            aria-label="Scroll to services"
+            className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-ink-800 hover:text-ink-950 transition-colors"
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
         </section>
 
         {/* HEX TILES */}
         <section id="explore" className="scroll-mt-24 container-page pt-14 sm:pt-20">
-          <HexTiles tiles={TILES} />
+          <Reveal>
+            <HexTiles tiles={TILES} />
+          </Reveal>
         </section>
 
         {/* SERVICES */}
         <section className="container-page section-py">
-          <div className="text-center">
+          <Reveal className="text-center">
             <p className="eyebrow">What we offer</p>
             <h2 className="mx-auto mt-3 max-w-xl text-4xl sm:text-5xl font-semibold leading-[1.05] text-ink-950">
               Everything you need to get online and stay online
@@ -133,12 +140,13 @@ export default async function HomePage() {
             <p className="mx-auto mt-4 max-w-xl text-sm sm:text-[15px] leading-relaxed text-ink-700">
               From the first installation request to everyday support, it all happens in one place.
             </p>
-          </div>
+          </Reveal>
 
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map(({ href, title, body, Icon }) => (
+            {SERVICES.map(({ href, title, body, Icon }, i) => (
               <li key={href}>
-                <Link href={href} className="card card-hover group flex h-full flex-col items-center px-6 py-8 text-center">
+                <Reveal delay={(i % 3) * 90} className="h-full">
+                <Link href={href} className="card card-hover group flex h-full flex-col items-center px-6 py-8 text-center transition-transform duration-300 hover:-translate-y-1">
                   <span className="relative flex h-16 w-16 items-center justify-center">
                     <span className="absolute left-3 top-3 h-10 w-10 rounded-full bg-signal-400/30 blur-[2px]" aria-hidden="true" />
                     <Icon className="relative h-14 w-14 text-ink-950" />
@@ -150,6 +158,7 @@ export default async function HomePage() {
                     <ArrowCircleIcon className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -158,7 +167,7 @@ export default async function HomePage() {
         {/* PACKAGES + COVERAGE */}
         <section className="border-y border-paper-200/60 bg-paper-100/40">
           <div className="container-page section-py grid gap-6 lg:grid-cols-[1.35fr_1fr] items-start">
-            <div className="card overflow-hidden">
+            <Reveal className="card overflow-hidden">
               <div className="p-6 sm:p-8 pb-5">
                 <p className="eyebrow">Packages</p>
                 <h2 className="mt-2 text-3xl sm:text-4xl font-semibold text-ink-950">Choose a package</h2>
@@ -196,12 +205,13 @@ export default async function HomePage() {
               )}
               <div className="border-t border-paper-200 px-6 sm:px-8 py-4">
                 <Link href="/packages" className="text-sm font-semibold text-signal-600 hover:text-ink-950">
-                  Compare all packages →
+                  Compare all packages <ArrowRightIcon className="ml-1 inline h-4 w-4 -mt-0.5" />
                 </Link>
               </div>
-            </div>
+            </Reveal>
 
-            <div id="coverage" className="card p-6 sm:p-8 scroll-mt-24">
+            <div id="coverage" className="scroll-mt-24">
+            <Reveal className="card p-6 sm:p-8" delay={120}>
               <div className="flex items-center gap-3">
                 <PinIcon className="h-8 w-8 text-signal-600" />
                 <h2 className="text-3xl font-semibold text-ink-950">Where we operate</h2>
@@ -225,6 +235,7 @@ export default async function HomePage() {
               ) : (
                 <p className="mt-5 text-sm text-ink-700">Service locations will appear here once configured.</p>
               )}
+            </Reveal>
             </div>
           </div>
         </section>
@@ -233,23 +244,23 @@ export default async function HomePage() {
         <section className="container-page section-py">
           <p className="eyebrow">How it works</p>
           <h2 className="mt-3 text-4xl sm:text-5xl font-semibold text-ink-950">From request to connected</h2>
-          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-paper-200 bg-paper-200">
+          <Reveal className="mt-10"><ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-paper-200 bg-paper-200">
             <Step n={1} title="Choose your package" body="Compare speeds and pricing for your area." />
             <Step n={2} title="Submit your request" body="We generate a ticket number the moment you apply." />
             <Step n={3} title="Track your installation" body="Follow your status from request to install." />
             <Step n={4} title="Get connected" body="Your technician arrives and you're online." />
-          </ol>
+          </ol></Reveal>
         </section>
 
         {/* PROMO / HELP BANNER */}
         <section className="container-page pb-14 sm:pb-20">
-          <div className="relative overflow-hidden rounded-2xl border border-paper-200">
+          <Reveal className="relative overflow-hidden rounded-2xl border border-paper-200">
             <div className="absolute inset-0" aria-hidden="true">
               <HeroBackdrop uid="promo" />
             </div>
             <div className="absolute inset-0 bg-gradient-to-r from-surface-dark via-surface-dark/85 to-surface-dark/30" aria-hidden="true" />
             <div className="relative px-6 py-10 sm:px-12 sm:py-14 max-w-2xl">
-              <p className="eyebrow">Need help?</p>
+              <p className="eyebrow !text-signal-400">Need help?</p>
               <h2 className="mt-3 text-4xl sm:text-5xl font-semibold leading-[1.05] text-white">
                 Talk to the team that looks after your network
               </h2>
@@ -277,19 +288,19 @@ export default async function HomePage() {
                     Call Support
                   </a>
                 )}
-                <Link href="/track" className="btn-primary">Track Request</Link>
+                <Link href="/track" className="btn-primary !text-white">Track Request</Link>
                 {!whatsapp && !phone && (
                   <Link href="/contact" className="btn-secondary !border-white/50 !text-white">Contact us</Link>
                 )}
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* AGENT PROGRAM */}
         <section id="agents" className="scroll-mt-20 border-t border-paper-200/60">
           <div className="container-page section-py">
-            <div className="card p-8 sm:p-12">
+            <Reveal className="card p-8 sm:p-12">
               <div className="flex flex-col lg:flex-row lg:items-center gap-8 justify-between">
                 <div className="max-w-lg">
                   <p className="eyebrow">Agent Program</p>
@@ -309,7 +320,7 @@ export default async function HomePage() {
                   <AgentStep n={4} label="Earn free internet vouchers" />
                 </ol>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
