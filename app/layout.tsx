@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Barlow_Condensed } from 'next/font/google';
 import './globals.css';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
+import { CartProvider } from '@/lib/cart-context';
 
 // Two typefaces: Barlow Condensed for headings (--font-display) and Inter
 // for body copy and dense admin screens (--font-body).
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="font-body">
-        {children}
+        <CartProvider>{children}</CartProvider>
         <ServiceWorkerRegistration />
       </body>
     </html>
