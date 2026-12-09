@@ -14,7 +14,7 @@ export default function StaffLoginPage() {
         <p className="text-center font-display text-xl font-semibold text-white">SciFi Networks</p>
         <p className="text-center text-sm text-paper-200/60 mt-1">Staff Portal</p>
 
-        <div className="mt-8 rounded-lg border border-paper-200 bg-paper-100 p-6">
+        <div className="mt-8 rounded-2xl border border-paper-200 bg-paper-100 p-6">
           <Suspense fallback={null}>
             <StaffLoginForm />
           </Suspense>

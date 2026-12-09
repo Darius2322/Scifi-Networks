@@ -168,7 +168,7 @@ export default async function HomePage() {
                 <ul className="divide-y divide-paper-200 border-t border-paper-200">
                   {packages.slice(0, 4).map((pkg) => (
                     <li key={pkg.id} className="flex items-center gap-4 px-6 sm:px-8 py-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-signal-400/60 bg-signal-500/15 text-signal-600">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-signal-400/60 bg-signal-500/15 text-signal-600">
                         <WifiIcon className="h-6 w-6" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -208,7 +208,7 @@ export default async function HomePage() {
               </div>
               <p className="mt-2 text-sm text-ink-700">Is SciFi available where you live?</p>
               {sites.length > 0 ? (
-                <ul className="mt-5 divide-y divide-paper-200 rounded-[3px] border border-paper-200">
+                <ul className="mt-5 divide-y divide-paper-200 rounded-xl border border-paper-200">
                   {sites.map((site) => (
                     <li key={site.id} className="flex items-center justify-between px-4 py-3 text-sm">
                       <span className="font-medium text-ink-950">{site.name}</span>
@@ -233,7 +233,7 @@ export default async function HomePage() {
         <section className="container-page section-py">
           <p className="eyebrow">How it works</p>
           <h2 className="mt-3 text-4xl sm:text-5xl font-semibold text-ink-950">From request to connected</h2>
-          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-lg border border-paper-200 bg-paper-200">
+          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-paper-200 bg-paper-200">
             <Step n={1} title="Choose your package" body="Compare speeds and pricing for your area." />
             <Step n={2} title="Submit your request" body="We generate a ticket number the moment you apply." />
             <Step n={3} title="Track your installation" body="Follow your status from request to install." />
@@ -243,7 +243,7 @@ export default async function HomePage() {
 
         {/* PROMO / HELP BANNER */}
         <section className="container-page pb-14 sm:pb-20">
-          <div className="relative overflow-hidden rounded-xl border border-paper-200">
+          <div className="relative overflow-hidden rounded-2xl border border-paper-200">
             <div className="absolute inset-0" aria-hidden="true">
               <HeroBackdrop uid="promo" />
             </div>
@@ -334,7 +334,7 @@ function Step({ n, title, body }: { n: number; title: string; body: string }) {
 function AgentStep({ n, label }: { n: number; label: string }) {
   return (
     <li className="flex items-start gap-2.5">
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border border-signal-400/60 text-[11px] font-semibold text-signal-600">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-signal-400/60 text-[11px] font-semibold text-signal-600">
         {n}
       </span>
       <span className="text-sm text-ink-800 leading-snug">{label}</span>

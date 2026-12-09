@@ -109,7 +109,7 @@ export async function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={platform}
-                  className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-white/40 text-white/80 transition-colors hover:border-signal-400 hover:text-signal-600"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/40 text-white/80 transition-colors hover:border-signal-400 hover:text-signal-600"
                 >
                   {SOCIAL_ICONS[platform] ?? null}
                 </a>

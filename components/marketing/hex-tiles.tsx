@@ -31,7 +31,7 @@ function Hex({ tile }: { tile: Tile }) {
         <span className="relative mt-[18%] font-display text-[clamp(15px,2.1vw,22px)] font-semibold uppercase tracking-[0.06em] leading-tight text-white px-3">
           {label}
         </span>
-        <span className="relative mt-3 rounded-[2px] border border-white/70 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors group-hover:bg-white group-hover:text-surface-dark">
+        <span className="relative mt-3 rounded-md border border-white/70 px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors group-hover:bg-white group-hover:text-surface-dark">
           Learn more
         </span>
       </span>
