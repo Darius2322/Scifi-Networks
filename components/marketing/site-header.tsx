@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { CartBadge } from '@/components/shop/cart-badge';
 
 const PRIMARY_NAV = [
@@ -34,22 +33,22 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-paper-50/90 backdrop-blur transition-shadow duration-200 ${
-        scrolled ? 'border-b border-paper-200 shadow-[0_1px_0_0_rgb(0_0_0/0.02)]' : 'border-b border-transparent'
+      className={`sticky top-0 z-40 bg-surface-dark/90 backdrop-blur transition-colors duration-200 ${
+        scrolled ? 'border-b border-paper-200' : 'border-b border-paper-200/40'
       }`}
     >
-      <div className="container-page flex h-[68px] sm:h-[72px] items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 text-ink-950" aria-label="SciFi Networks home">
+      <div className="container-page flex h-[68px] sm:h-[76px] items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="SciFi Networks home">
           <LogoMark />
           <span className="flex flex-col leading-none">
-            <span className="font-display text-[22px] font-extrabold tracking-tight text-signal-500">SciFi</span>
-            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.3em] text-ink-950">Networks</span>
+            <span className="font-display text-[26px] font-bold uppercase tracking-[0.04em] text-white">SciFi</span>
+            <span className="mt-0.5 font-display text-[11px] font-medium uppercase tracking-[0.42em] text-signal-600">Networks</span>
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-ink-800">
+        <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/80">
           {PRIMARY_NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-signal-500 transition-colors">
+            <Link key={item.href} href={item.href} className="hover:text-signal-600 transition-colors">
               {item.label}
             </Link>
           ))}
@@ -58,15 +57,13 @@ export function SiteHeader() {
 
         <div className="hidden lg:flex items-center gap-4">
           <CartBadge />
-          <ThemeToggle />
-          <Link href="/get-connected" className="btn-primary">
+          <Link href="/get-connected" className="btn-primary !h-10">
             Get Connected
           </Link>
         </div>
 
         <div className="lg:hidden flex items-center gap-1">
           <CartBadge />
-          <ThemeToggle />
           <MobileNav />
         </div>
       </div>
@@ -76,10 +73,11 @@ export function SiteHeader() {
 
 function LogoMark() {
   return (
-    <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-      <circle cx="13" cy="20" r="2" className="fill-signal-500" />
-      <path d="M8 15.5C10.5 13 15.5 13 18 15.5" className="stroke-signal-500" strokeWidth="2" strokeLinecap="round" />
-      <path d="M4.5 11.5C9.5 6.8 16.5 6.8 21.5 11.5" className="stroke-signal-500" strokeWidth="2" strokeLinecap="round" />
+    <svg width="34" height="34" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="23" height="23" rx="3" className="stroke-signal-400" strokeWidth="1.6" />
+      <circle cx="13" cy="19" r="1.8" className="fill-signal-400" />
+      <path d="M8.5 14.8C10.8 12.6 15.2 12.6 17.5 14.8" className="stroke-signal-400" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M5.5 11.2C9.8 7.2 16.2 7.2 20.5 11.2" className="stroke-signal-400" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -110,7 +108,7 @@ function SupportMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex items-center gap-1 hover:text-signal-500 transition-colors"
+        className="flex items-center gap-1 uppercase tracking-[0.1em] hover:text-signal-600 transition-colors"
       >
         Support
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`}>
@@ -125,7 +123,7 @@ function SupportMenu() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-sm text-ink-800 hover:bg-paper-50 hover:text-signal-500 transition-colors"
+              className="block px-4 py-2.5 text-sm text-ink-800 normal-case tracking-normal hover:bg-paper-50 hover:text-signal-600 transition-colors"
             >
               {item.label}
             </Link>

@@ -22,7 +22,7 @@ export function StatusStrip({ sites }: { sites: Site[] }) {
   const allOperational = sites.every((s) => s.network_status === 'operational');
 
   return (
-    <div className="bg-surface-dark text-white/85">
+    <div className="bg-surface-dark text-white/85 border-b border-white/5">
       <div className="container-page flex flex-wrap items-center gap-x-6 gap-y-2 py-2.5 text-xs">
         <span className="flex items-center gap-1.5 font-medium text-white">
           <span className={`inline-block h-1.5 w-1.5 rounded-full ${allOperational ? 'bg-status-good' : 'bg-status-warn'}`} />

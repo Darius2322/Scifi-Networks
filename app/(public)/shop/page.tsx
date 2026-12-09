@@ -24,7 +24,7 @@ export default async function ShopPage() {
     <>
       <SiteHeader />
       <main>
-        <div className="border-b border-paper-200 bg-paper-100">
+        <div className="page-banner">
           <div className="container-page section-py">
             <p className="eyebrow">Shop</p>
             <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink-950">Internet Equipment</h1>

@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss';
 
-// Design tokens — Charcoal + Off-White + SciFi Blue, defined as CSS
+// Design tokens — deep navy-teal + cyan, defined as CSS
 // variables (see app/globals.css) so every class here automatically swaps
 // between light and dark theme values with zero per-component changes.
 const config: Config = {
@@ -35,12 +35,12 @@ const config: Config = {
         // stay visually consistent regardless of which theme the person
         // has selected for the main content canvas.
         surface: {
-          dark: '#0A2A5E',
-          darkhover: '#123670',
+          dark: '#08161F',
+          darkhover: '#0E2230',
         },
       },
       fontFamily: {
-        display: ['var(--font-display)', 'system-ui', 'sans-serif'], // Inter (aliased)
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'], // Barlow Condensed
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],       // Inter
       },
       maxWidth: {

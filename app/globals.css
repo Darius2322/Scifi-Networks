@@ -18,66 +18,66 @@
   }
 
   /* ==========================================================================
-     Color system — Navy + SciFi Blue on a light blue-gray page, per the Wi-Fi Portal mockup. Defined as
-     CSS variables so every Tailwind class built on them (text-ink-950,
-     bg-paper-50, bg-signal-500, text-status-good, etc.) automatically gets
-     the right value in both themes with zero changes needed in individual
-     components.
+     Color system — deep navy-teal with cyan accents (the "Intera" / "Digital
+     Backbone" look). Everything is a CSS variable, so every Tailwind class
+     built on these tokens (text-ink-950, bg-paper-50, bg-signal-500 ...)
+     follows the theme with no per-component changes.
+
+     DARK is the default and the site's identity. A LIGHT variant is kept
+     below, unused for now, in case the theme toggle is brought back.
      ========================================================================== */
-  :root {
-    /* Single-typeface system: font-display is aliased to the same Inter
-       variable so components can keep using font-display without a second
-       font ever loading. */
-    --font-display: var(--font-body);
+  :root,
+  [data-theme='dark'] {
+    --color-ink-950: 238 246 250;   /* headings */
+    --color-ink-900: 63 195 235;    /* link accent */
+    --color-ink-800: 196 211 220;   /* body text */
+    --color-ink-700: 132 156 170;   /* muted text */
 
-    --color-ink-950: 11 31 63;      /* #0B1F3F — navy headings (light) */
-    --color-ink-900: 11 87 208;    /* link accent (light) */
-    --color-ink-800: 43 63 92;      /* #2B3F5C — body text (light) */
-    --color-ink-700: 91 107 128;   /* #5B6B80 — muted text (light) */
+    --color-paper-50: 11 24 33;     /* #0B1821 page background */
+    --color-paper-100: 16 35 47;    /* #10232F card / surface */
+    --color-paper-200: 31 76 98;    /* #1F4C62 outlines */
 
-    --color-paper-50: 244 247 251;  /* #F4F7FB — page background (light) */
-    --color-paper-100: 255 255 255; /* #FFFFFF — white surface / card (light) */
-    --color-paper-200: 227 233 242; /* #E3E9F2 — border (light) */
+    --color-signal-400: 34 178 224; /* #22B2E0 bright cyan */
+    --color-signal-500: 14 126 170; /* #0E7EAA filled buttons / badges */
+    --color-signal-600: 63 195 235; /* #3FC3EB text links, hover */
 
-    --color-signal-400: 59 130 246; /* #3B82F6 — lighter blue (light) */
-    --color-signal-500: 11 87 208; /* #0B57D0 — SciFi blue (light) */
-    --color-signal-600: 10 71 170; /* #0A47AA — blue hover (light) */
-
-    --color-status-good: 24 134 75;  /* #18864B */
-    --color-status-warn: 183 121 31; /* #B7791F */
-    --color-status-bad: 197 48 48;   /* #C53030 */
+    --color-status-good: 61 179 116;
+    --color-status-warn: 219 158 61;
+    --color-status-bad: 224 90 90;
   }
 
-  [data-theme='dark'] {
-    --color-ink-950: 238 243 250;   /* headings on dark bg */
-    --color-ink-900: 122 172 255;    /* link accent (dark) */
-    --color-ink-800: 200 211 227;   /* body text (dark) */
-    --color-ink-700: 150 165 186;   /* secondary/muted text (dark) */
+  [data-theme='light'] {
+    --color-ink-950: 11 31 43;
+    --color-ink-900: 14 126 170;
+    --color-ink-800: 43 66 80;
+    --color-ink-700: 88 110 124;
 
-    --color-paper-50: 8 20 40;     /* main background (dark) */
-    --color-paper-100: 14 30 58;    /* surface / card (dark) */
-    --color-paper-200: 31 51 86;    /* border (dark) */
+    --color-paper-50: 238 245 248;
+    --color-paper-100: 255 255 255;
+    --color-paper-200: 206 222 230;
 
-    --color-signal-400: 91 155 255; /* accent blue (dark) */
-    --color-signal-500: 59 130 246; /* primary accent (dark) */
-    --color-signal-600: 122 172 255;/* accent hover (dark) */
+    --color-signal-400: 34 178 224;
+    --color-signal-500: 14 126 170;
+    --color-signal-600: 10 100 138;
 
-    --color-status-good: 61 179 116;  /* #3DB374 */
-    --color-status-warn: 219 158 61;  /* #DB9E3D */
-    --color-status-bad: 224 90 90;    /* #E05A5A */
+    --color-status-good: 24 134 75;
+    --color-status-warn: 183 121 31;
+    --color-status-bad: 197 48 48;
   }
 
   body {
     @apply bg-paper-50 text-ink-950 antialiased;
-    font-feature-settings: 'cv11', 'ss01';
+    background-image: radial-gradient(1100px 520px at 50% -120px, rgb(var(--color-signal-500) / 0.16), transparent 70%);
+    background-repeat: no-repeat;
   }
 
   h1, h2, h3 {
-    letter-spacing: -0.015em;
+    @apply font-display;
+    letter-spacing: 0.005em;
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--color-signal-500));
+    outline: 2px solid rgb(var(--color-signal-400));
     outline-offset: 2px;
   }
 }
@@ -92,23 +92,18 @@
   }
 
   /* ---------------------------------------------------------------------
-     Buttons — one primary, one secondary style used everywhere. 44–48px
-     tall, 8px radius, no pill shapes, restrained hover transition.
+     Buttons — outlined, square-cornered, uppercase. Primary glows in cyan,
+     secondary is a quiet outline. Hover fills the primary with solid cyan.
      --------------------------------------------------------------------- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 h-11 sm:h-12 text-sm font-semibold transition-colors duration-200 whitespace-nowrap;
+    @apply inline-flex items-center justify-center gap-2 rounded-[3px] px-5 h-11 sm:h-12 text-[13px] font-semibold uppercase tracking-[0.1em] transition-colors duration-200 whitespace-nowrap;
   }
   .btn-primary {
-    @apply btn bg-signal-500 text-white hover:bg-signal-600;
+    @apply btn border border-signal-400 bg-signal-500/15 text-ink-950 hover:bg-signal-500 hover:text-white;
   }
   .btn-secondary {
-    @apply btn bg-paper-100 text-signal-600 border border-signal-500/40 hover:border-signal-500 hover:bg-signal-500/5;
+    @apply btn border border-paper-200 bg-transparent text-ink-950 hover:border-signal-400 hover:bg-signal-500/10;
   }
-  /* NOTE: intentionally no third "accent" button style. The brief's Buttons
-     section defines exactly two — primary (charcoal) and secondary
-     (outlined) — and white-on-#2E7DFF text only reaches ~3.8:1 contrast,
-     under the 4.5:1 AA threshold for normal text. Every CTA uses one of
-     the two styles above; blue is reserved for links, icons, and badges. */
   .btn-success {
     @apply btn bg-status-good text-white hover:opacity-90;
   }
@@ -117,31 +112,42 @@
   }
 
   /* ---------------------------------------------------------------------
-     Cards — white surface, subtle border, soft radius, minimal shadow.
+     Cards — outlined panel with a faint teal fill, like the service cards.
      --------------------------------------------------------------------- */
   .card {
-    @apply bg-paper-100 border border-paper-200 rounded-xl shadow-[0_1px_2px_rgb(11_31_63/0.04),0_6px_20px_-10px_rgb(11_31_63/0.12)];
+    @apply bg-paper-100/70 border border-paper-200 rounded-lg;
   }
   .card-hover {
-    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_-12px_rgb(11_31_63/0.22)];
+    @apply transition-colors duration-200 hover:border-signal-400 hover:bg-paper-100;
   }
 
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
   }
 
-  /* signal-600, not signal-500 — #2E7DFF on off-white/white only computes
-     to ~3.8:1 contrast, under the 4.5:1 AA minimum for normal-size text.
-     signal-600 (#2468D9) reaches ~5.2:1. */
   .eyebrow {
-    @apply text-xs sm:text-sm font-semibold uppercase tracking-wider text-signal-600;
+    @apply text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-signal-600;
   }
 
   .field {
-    @apply h-12 w-full rounded-md border border-paper-200 bg-paper-100 px-3.5 text-sm text-ink-950 placeholder:text-ink-700/60 transition-colors focus:border-signal-500 focus:outline-none focus:ring-2 focus:ring-signal-500/20;
+    @apply h-12 w-full rounded-[3px] border border-paper-200 bg-paper-50/70 px-3.5 text-sm text-ink-950 placeholder:text-ink-700/60 transition-colors focus:border-signal-400 focus:outline-none focus:ring-2 focus:ring-signal-400/25;
   }
 
-  /* Subtle entrance animation for success/confirmation states */
+  /* Inner-page banner (packages, hotspot, shop): dark panel, cyan glow in
+     the corner and faint diagonal "network" lines. */
+  .page-banner {
+    background-color: rgb(var(--color-paper-100));
+    background-image:
+      radial-gradient(900px 280px at 88% 0%, rgb(var(--color-signal-400) / 0.22), transparent 70%),
+      repeating-linear-gradient(115deg, rgb(var(--color-signal-400) / 0.06) 0 1px, transparent 1px 24px);
+    border-bottom: 1px solid rgb(var(--color-paper-200));
+  }
+
+  /* Underlined footer-style link */
+  .link-line {
+    @apply underline decoration-white/30 underline-offset-4 hover:decoration-signal-400 hover:text-white transition-colors;
+  }
+
   .animate-success {
     animation: success-in 0.35s ease-out;
   }

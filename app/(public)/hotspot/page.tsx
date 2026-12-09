@@ -22,7 +22,7 @@ export default async function HotspotPage() {
     <>
       <SiteHeader />
       <main>
-        <div className="border-b border-paper-200 bg-paper-100">
+        <div className="page-banner">
           <div className="container-page section-py">
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
               <div>
