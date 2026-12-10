@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getSiteSettings, getActiveSites } from '@/lib/data/public';
 import { ShareButton } from '@/components/ui/share-button';
+import { BrandLogo } from '@/components/brand/brand-mark';
 
 const SOCIAL_ICONS: Record<string, JSX.Element> = {
   facebook: (
@@ -39,7 +40,8 @@ export async function SiteFooter() {
     <footer className="relative bg-surface-dark text-white/90 border-t border-paper-200/60">
       {/* intro line between two rules */}
       <div className="container-page pt-14">
-        <div className="border-y border-white/15 py-8 text-center">
+        <div className="border-y border-white/15 py-10 text-center">
+          <BrandLogo variant="stacked" tone="onDark" height={150} className="mx-auto mb-8 max-w-full" />
           <p className="mx-auto max-w-2xl text-sm sm:text-[15px] leading-relaxed text-white/80">
             SciFi Networks runs its own local sites and its own support team. When you connect, report a
             problem or track a request, you deal with the people who actually look after the network.

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { BrandLogo } from '@/components/brand/brand-mark';
 
 export function TrackDashboardShell({
   children,
@@ -25,7 +26,7 @@ export function TrackDashboardShell({
       <header className="border-b border-paper-200 bg-paper-100">
         <div className="container-page flex h-[68px] items-center justify-between">
           <div>
-            <p className="font-display text-lg font-semibold text-ink-950">SciFi Networks</p>
+            <BrandLogo height={34} className="text-ink-950" />
             {customerName && <p className="text-xs text-ink-700">Welcome, {customerName}</p>}
           </div>
           <div className="flex items-center gap-4">

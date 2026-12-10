@@ -1,13 +1,29 @@
 {
   "name": "SciFi Networks",
-  "short_name": "SciFi Networks",
+  "short_name": "SciFi",
   "description": "Fast, reliable internet built for the way you live, work and play.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4F7FB",
-  "theme_color": "#0A2A5E",
+  "background_color": "#08161F",
+  "theme_color": "#08161F",
   "icons": [
-    { "src": "/icon", "sizes": "32x32", "type": "image/png" },
-    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png" }
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

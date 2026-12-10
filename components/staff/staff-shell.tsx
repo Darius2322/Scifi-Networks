@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { NotificationBell } from '@/components/ui/notification-bell';
+import { BrandLogo } from '@/components/brand/brand-mark';
 
 const NAV = [
   { href: '/staff/dashboard', label: 'Dashboard' },
@@ -37,7 +38,7 @@ export function StaffShell({
       <header className="border-b border-ink-950/10 bg-surface-dark text-white">
         <div className="container-page flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
-            <p className="font-display text-lg font-semibold">SciFi Networks</p>
+            <BrandLogo height={34} tone="onDark" />
             <nav className="hidden sm:flex items-center gap-6 text-sm">
               {NAV.map((item) => (
                 <Link

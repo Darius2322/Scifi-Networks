@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { GlobalSearch } from './global-search';
 import { NotificationBell } from '@/components/ui/notification-bell';
+import { BrandLogo } from '@/components/brand/brand-mark';
 
 const NAV_GROUPS = [
   {
@@ -73,7 +74,7 @@ export function AdminShell({ children, fullName }: { children: React.ReactNode; 
     <>
       <div className="p-5 border-b border-white/10 shrink-0 flex items-center justify-between">
         <div>
-          <p className="font-display text-lg font-semibold">SciFi Networks</p>
+          <BrandLogo height={34} tone="onDark" />
           <p className="text-xs text-white/50 mt-0.5">Owner Console</p>
         </div>
         <button onClick={() => setMobileOpen(false)} className="lg:hidden text-white/70 hover:text-white" aria-label="Close menu">

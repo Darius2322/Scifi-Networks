@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { BrandLogo } from '@/components/brand/brand-mark';
 
 export function AgentShell({ children, fullName }: { children: React.ReactNode; fullName: string }) {
   const router = useRouter();
@@ -19,7 +20,7 @@ export function AgentShell({ children, fullName }: { children: React.ReactNode; 
       <header className="border-b border-ink-950/10 bg-paper-50">
         <div className="container-page flex h-16 items-center justify-between">
           <div>
-            <p className="font-display text-lg font-semibold text-ink-950">SciFi Networks</p>
+            <BrandLogo height={34} className="text-ink-950" />
             <p className="text-xs text-ink-800/60">Agent · {fullName}</p>
           </div>
           <div className="flex items-center gap-4">

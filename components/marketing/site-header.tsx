@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CartBadge } from '@/components/shop/cart-badge';
+import { BrandLogo } from '@/components/brand/brand-mark';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 const PRIMARY_NAV = [
@@ -39,12 +40,8 @@ export function SiteHeader() {
       }`}
     >
       <div className="container-page flex h-[68px] sm:h-[76px] items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="SciFi Networks home">
-          <LogoMark />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-[26px] font-bold uppercase tracking-[0.04em] text-ink-950">SciFi</span>
-            <span className="mt-0.5 font-display text-[11px] font-medium uppercase tracking-[0.42em] text-signal-600">Networks</span>
-          </span>
+        <Link href="/" className="flex items-center" aria-label="SciFi Networks home">
+          <BrandLogo height={40} className="text-ink-950" />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-7 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink-800">
@@ -71,17 +68,6 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-  );
-}
-
-function LogoMark() {
-  return (
-    <svg width="34" height="34" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-      <rect x="1.5" y="1.5" width="23" height="23" rx="3" className="stroke-signal-400" strokeWidth="1.6" />
-      <circle cx="13" cy="19" r="1.8" className="fill-signal-400" />
-      <path d="M8.5 14.8C10.8 12.6 15.2 12.6 17.5 14.8" className="stroke-signal-400" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M5.5 11.2C9.8 7.2 16.2 7.2 20.5 11.2" className="stroke-signal-400" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
   );
 }
 

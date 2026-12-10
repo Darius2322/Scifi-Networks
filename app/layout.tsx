@@ -33,7 +33,9 @@ export const metadata: Metadata = {
     description: 'Fast, reliable internet built for the way you live, work and play.',
     siteName: 'SciFi Networks',
     type: 'website',
+    images: [{ url: '/brand/og-image.png', width: 1200, height: 630, alt: 'SciFi Networks. Connect beyond limits.' }],
   },
+  twitter: { card: 'summary_large_image', images: ['/brand/og-image.png'] },
   manifest: '/manifest.json',
 };
 
