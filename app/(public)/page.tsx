@@ -4,7 +4,7 @@ import { SiteFooter } from '@/components/marketing/site-footer';
 import { StatusStrip } from '@/components/marketing/status-strip';
 import { ReviewsSection } from '@/components/marketing/reviews-section';
 import { HeroBackdrop } from '@/components/marketing/hero-backdrop';
-import { HeroScene } from '@/components/marketing/hero-scene';
+import { HeroPhoto } from '@/components/marketing/hero-photo';
 import { Reveal } from '@/components/ui/reveal';
 import { HexTiles } from '@/components/marketing/hex-tiles';
 import {
@@ -91,7 +91,7 @@ export default async function HomePage() {
       <main>
         {/* HERO */}
         <section className="relative isolate overflow-hidden border-b border-paper-200/50">
-          <HeroScene />
+          <HeroPhoto />
           <div className="container-page relative flex min-h-[720px] sm:min-h-[800px] lg:min-h-[820px] flex-col items-center justify-start pt-14 sm:pt-20 text-center">
             <p className="animate-fade-up text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-ink-800">
               Connect beyond limits
