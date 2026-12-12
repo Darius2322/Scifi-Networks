@@ -86,9 +86,9 @@ export function AdminTicketList({ initialTickets, sites }: { initialTickets: Tic
         </select>
       </div>
 
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Ticket</th>
               <th className="p-3 font-medium">Contact</th>
@@ -97,7 +97,7 @@ export function AdminTicketList({ initialTickets, sites }: { initialTickets: Tic
               <th className="p-3 font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {tickets.map((t) => {
               const site = Array.isArray(t.sites) ? t.sites[0] : t.sites;
               const customer = Array.isArray(t.customers) ? t.customers[0] : t.customers;

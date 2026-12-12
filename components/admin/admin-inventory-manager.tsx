@@ -50,7 +50,7 @@ export function AdminInventoryManager({ initialItems, sites }: { initialItems: I
       </div>
 
       {showAdd && (
-        <div className="mb-6 border border-ink-950/10 p-5 max-w-md">
+        <div className="mb-6 rounded-xl border border-paper-200 p-5 max-w-md">
           <AddItemForm
             sites={sites}
             onCreated={() => {
@@ -75,9 +75,9 @@ export function AdminInventoryManager({ initialItems, sites }: { initialItems: I
         </div>
       )}
 
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Item</th>
               <th className="p-3 font-medium">Site</th>
@@ -86,7 +86,7 @@ export function AdminInventoryManager({ initialItems, sites }: { initialItems: I
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {filtered.map((item) => {
               const site = Array.isArray(item.sites) ? item.sites[0] : item.sites;
               const isLow = item.current_stock <= item.minimum_stock;
@@ -193,7 +193,7 @@ function TransferForm({ item, sites, onDone, onCancel }: { item: Item; sites: Si
       />
       <input name="notes" placeholder="Notes (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
       <div className="flex gap-2">
-        <button type="submit" disabled={submitting} className="bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
+        <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
           {submitting ? 'Transferring…' : 'Confirm transfer'}
         </button>
         <button type="button" onClick={onCancel} className="border border-ink-950/15 px-4 py-2 text-sm font-medium text-ink-950">
@@ -256,7 +256,7 @@ function AddItemForm({ sites, onCreated }: { sites: Site[]; onCreated: () => voi
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
       >
         {submitting ? 'Adding…' : 'Add item'}
       </button>

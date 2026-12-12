@@ -81,7 +81,7 @@ export function CustomerDetailPanel({ customer, installations, tickets, payments
       </div>
 
       {editing && (
-        <form onSubmit={handleEditSubmit} className="mt-5 border border-ink-950/10 p-5 grid sm:grid-cols-2 gap-4 max-w-xl">
+        <form onSubmit={handleEditSubmit} className="mt-5 rounded-xl border border-paper-200 p-5 grid sm:grid-cols-2 gap-4 max-w-xl">
           <div>
             <label className="block text-sm font-medium text-ink-950">Full name</label>
             <input name="full_name" defaultValue={customer.full_name} className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
@@ -98,14 +98,14 @@ export function CustomerDetailPanel({ customer, installations, tickets, payments
             <label className="block text-sm font-medium text-ink-950">Estate / area</label>
             <input name="estate_area" defaultValue={customer.estate_area ?? ''} className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
           </div>
-          <button type="submit" disabled={submitting} className="sm:col-span-2 bg-signal-500 text-white py-2 text-sm font-medium">
+          <button type="submit" disabled={submitting} className="rounded-xl sm:col-span-2 bg-signal-500 text-white py-2 text-sm font-medium">
             Save changes
           </button>
         </form>
       )}
 
       {agent && (
-        <div className="mt-6 border border-ink-950/10 p-5 max-w-xl">
+        <div className="mt-6 rounded-xl border border-paper-200 p-5 max-w-xl">
           <h2 className="text-sm font-medium text-ink-950">Agent voucher status</h2>
           {lastVoucher ? (
             <div className="mt-2 flex items-center justify-between">
@@ -150,7 +150,7 @@ export function CustomerDetailPanel({ customer, installations, tickets, payments
         )} />
       </div>
 
-      <div className="mt-8 border border-ink-950/10 p-5">
+      <div className="mt-8 rounded-xl border border-paper-200 p-5">
         <h2 className="text-sm font-medium text-ink-950">Activity timeline</h2>
         <ActivityTimeline installations={installations} tickets={tickets} payments={payments} />
       </div>
@@ -183,12 +183,12 @@ function ActivityTimeline({ installations, tickets, payments }: any) {
 
 function ListPanel({ title, items, render }: { title: string; items: any[]; render: (item: any) => React.ReactNode }) {
   return (
-    <div className="border border-ink-950/10 p-5">
+    <div className="rounded-xl border border-paper-200 p-5">
       <h2 className="text-sm font-medium text-ink-950">{title}</h2>
       {items.length === 0 ? (
         <p className="mt-2 text-sm text-ink-800/60">Nothing yet.</p>
       ) : (
-        <ul className="mt-2 divide-y divide-ink-950/10">
+        <ul className="mt-2 divide-y divide-paper-200">
           {items.map((item) => (
             <li key={item.id} className="py-2.5 text-sm">
               {render(item)}

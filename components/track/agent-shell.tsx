@@ -17,7 +17,7 @@ export function AgentShell({ children, fullName }: { children: React.ReactNode; 
 
   return (
     <div className="min-h-screen bg-paper-50">
-      <header className="border-b border-ink-950/10 bg-paper-50">
+      <header className="border-b border-paper-200 bg-paper-50">
         <div className="container-page flex h-16 items-center justify-between">
           <div>
             <BrandLogo height={34} className="text-ink-950" />

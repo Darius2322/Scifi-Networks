@@ -24,9 +24,9 @@ export function StaffManager({ initialStaff, sites }: { initialStaff: StaffMembe
 
   return (
     <div className="grid lg:grid-cols-[1fr_380px] gap-8">
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Name</th>
               <th className="p-3 font-medium">Role</th>
@@ -35,7 +35,7 @@ export function StaffManager({ initialStaff, sites }: { initialStaff: StaffMembe
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {initialStaff.map((member) => (
               <StaffRow key={member.id} member={member} sites={sites} onChanged={() => router.refresh()} />
             ))}
@@ -50,7 +50,7 @@ export function StaffManager({ initialStaff, sites }: { initialStaff: StaffMembe
         </table>
       </div>
 
-      <div className="border border-ink-950/10 p-5 h-fit">
+      <div className="rounded-xl border border-paper-200 p-5 h-fit">
         <h2 className="font-medium text-ink-950">Add staff</h2>
         <div className="mt-4">
           <CreateStaffForm sites={sites} onCreated={() => router.refresh()} />
@@ -228,7 +228,7 @@ function CreateStaffForm({ sites, onCreated }: { sites: Site[]; onCreated: () =>
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
       >
         {submitting ? 'Creating…' : 'Create staff account'}
       </button>

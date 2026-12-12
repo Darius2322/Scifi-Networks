@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
+import { PageHero } from '@/components/marketing/page-hero';
+import { PulseIcon, CheckIcon, AlertIcon } from '@/components/marketing/icons';
 import { getActiveSites, getActiveOutagesBySite, getActiveMaintenanceNotices } from '@/lib/data/public';
 
 export const metadata: Metadata = {
@@ -43,45 +45,54 @@ export default async function StatusPage() {
   return (
     <>
       <SiteHeader />
-      <main className="container-page section-py max-w-3xl">
-        <p className="eyebrow">Network Status</p>
-        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink-950">Network Status</h1>
-        <p className="mt-2 text-ink-700">
-          Live status for every SciFi Networks service location. This page updates automatically.
-        </p>
-
-        {sites.length > 0 && (
-          <div
-            className={`mt-6 inline-flex items-center gap-2 badge ${
-              allOperational ? 'bg-status-good/10 text-status-good' : 'bg-status-warn/10 text-status-warn'
-            }`}
-          >
-            <span className={`h-2 w-2 rounded-full ${allOperational ? 'bg-status-good' : 'bg-status-warn'}`} />
-            {allOperational ? 'All systems operational' : 'Some locations have an active notice'}
-          </div>
-        )}
-
-        <div className="mt-8 card divide-y divide-paper-200">
-          {sites.length === 0 ? (
-            <p className="p-5 text-sm text-ink-700">Status information is not available right now.</p>
-          ) : (
-            sites.map((site) => (
-              <div key={site.id} id={site.slug} className="flex items-center justify-between px-5 py-4">
-                <p className="flex items-center gap-2.5 font-medium text-ink-950">
-                  <span className={`h-2 w-2 rounded-full ${STATUS_DOT[site.network_status] ?? 'bg-status-good'}`} />
-                  {site.name}
-                </p>
-                <span className={`badge ${STATUS_STYLE[site.network_status] ?? STATUS_STYLE.operational}`}>
-                  {STATUS_LABEL[site.network_status] ?? 'Operational'}
-                </span>
-              </div>
-            ))
+      <main>
+        <PageHero
+          eyebrow="Network status"
+          title="Live network status"
+          intro="Status for every SciFi Networks service location. This page updates automatically."
+          Icon={PulseIcon}
+        >
+          {sites.length > 0 && (
+            <div
+              className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-sm font-semibold ${
+                allOperational
+                  ? 'border-status-good/40 bg-status-good/10 text-status-good'
+                  : 'border-status-warn/40 bg-status-warn/10 text-status-warn'
+              }`}
+            >
+              {allOperational ? <CheckIcon className="h-4 w-4" /> : <AlertIcon className="h-4 w-4" />}
+              {allOperational ? 'All systems operational' : 'Some locations have an active notice'}
+            </div>
           )}
-        </div>
+        </PageHero>
+
+        <div className="container-page section-py max-w-3xl">
+          <div className="card divide-y divide-paper-200 overflow-hidden">
+            {sites.length === 0 ? (
+              <p className="p-5 text-sm text-ink-700">Status information is not available right now.</p>
+            ) : (
+              sites.map((site) => (
+                <div key={site.id} id={site.slug} className="flex scroll-mt-28 items-center justify-between gap-4 px-5 py-4">
+                  <p className="flex items-center gap-3 font-medium text-ink-950">
+                    <span className="relative flex h-2.5 w-2.5">
+                      {site.network_status === 'operational' && (
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-status-good opacity-50" />
+                      )}
+                      <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${STATUS_DOT[site.network_status] ?? 'bg-status-good'}`} />
+                    </span>
+                    {site.name}
+                  </p>
+                  <span className={`badge ${STATUS_STYLE[site.network_status] ?? STATUS_STYLE.operational}`}>
+                    {STATUS_LABEL[site.network_status] ?? 'Operational'}
+                  </span>
+                </div>
+              ))
+            )}
+          </div>
 
         {maintenanceNotices.length > 0 && (
-          <div className="mt-10">
-            <h2 className="font-display text-xl font-bold text-ink-950">Scheduled maintenance</h2>
+          <div className="mt-12">
+            <h2 className="text-3xl font-semibold text-ink-950">Scheduled maintenance</h2>
             <div className="mt-4 space-y-4">
               {maintenanceNotices.map((notice: any) => {
                 const site = Array.isArray(notice.sites) ? notice.sites[0] : notice.sites;
@@ -111,7 +122,7 @@ export default async function StatusPage() {
 
         {outages.length > 0 && (
           <div className="mt-12">
-            <h2 className="font-display text-xl font-bold text-ink-950">Active incidents</h2>
+            <h2 className="text-3xl font-semibold text-ink-950">Active incidents</h2>
             <div className="mt-4 space-y-4">
               {outages.map((outage) => {
                 const site = sites.find((s) => s.id === outage.site_id);
@@ -144,8 +155,9 @@ export default async function StatusPage() {
         )}
 
         {outages.length === 0 && sites.length > 0 && (
-          <p className="mt-10 text-sm font-medium text-status-good">All systems operational. No active incidents reported.</p>
+          <p className="mt-8 flex items-center gap-2 text-sm font-medium text-status-good"><CheckIcon className="h-4 w-4" />No active incidents reported.</p>
         )}
+        </div>
       </main>
       <SiteFooter />
     </>

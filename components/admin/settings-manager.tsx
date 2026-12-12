@@ -46,7 +46,7 @@ function ContactSection({ initial }: { initial: Contact }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-ink-950/10 p-5 space-y-3">
+    <form onSubmit={handleSubmit} className="rounded-xl border border-paper-200 p-5 space-y-3">
       <h2 className="font-medium text-ink-950">Contact information</h2>
       <input name="phone" defaultValue={initial.phone} placeholder="Phone (e.g. +254700000000)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
       <input name="email" defaultValue={initial.email} placeholder="Support email" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
@@ -66,7 +66,7 @@ function SocialSection({ initial }: { initial: Social }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-ink-950/10 p-5 space-y-3">
+    <form onSubmit={handleSubmit} className="rounded-xl border border-paper-200 p-5 space-y-3">
       <h2 className="font-medium text-ink-950">Social media</h2>
       <input name="facebook" defaultValue={initial.facebook} placeholder="Facebook URL" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
       <input name="twitter" defaultValue={initial.twitter} placeholder="X / Twitter URL" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
@@ -87,7 +87,7 @@ function TextSection({ settingKey, title, initial }: { settingKey: string; title
   }
 
   return (
-    <form onSubmit={handleSubmit} className="border border-ink-950/10 p-5 space-y-3">
+    <form onSubmit={handleSubmit} className="rounded-xl border border-paper-200 p-5 space-y-3">
       <h2 className="font-medium text-ink-950">{title}</h2>
       <textarea
         name="content"
@@ -104,7 +104,7 @@ function TextSection({ settingKey, title, initial }: { settingKey: string; title
 function SaveButton({ saving, saved }: { saving: boolean; saved: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <button type="submit" disabled={saving} className="bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
+      <button type="submit" disabled={saving} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
         {saving ? 'Saving…' : 'Save'}
       </button>
       {saved && <span className="text-xs text-status-good">Saved</span>}

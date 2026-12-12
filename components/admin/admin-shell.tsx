@@ -94,7 +94,7 @@ export function AdminShell({ children, fullName }: { children: React.ReactNode; 
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-3 py-2 text-sm rounded-sm ${
+                  className={`px-3 py-2 text-sm rounded-xl ${
                     pathname === item.href
                       ? 'bg-white/10 text-white font-medium'
                       : 'text-white/70 hover:bg-white/5 hover:text-white'
@@ -136,7 +136,7 @@ export function AdminShell({ children, fullName }: { children: React.ReactNode; 
       )}
 
       <div className="flex-1 lg:h-full lg:overflow-y-auto">
-        <header className="border-b border-ink-950/10 bg-paper-100 lg:sticky lg:top-0 z-10">
+        <header className="border-b border-paper-200 bg-paper-100 lg:sticky lg:top-0 z-10">
           <div className="flex h-14 items-center gap-3 px-4 lg:px-6 text-sm">
             <button
               onClick={() => setMobileOpen(true)}

@@ -36,9 +36,9 @@ export default async function AdminOrdersPage() {
     <AdminShell fullName={session.full_name}>
       <h1 className="font-display text-2xl font-semibold text-ink-950">Shop Orders</h1>
 
-      <div className="mt-6 border border-ink-950/10">
+      <div className="mt-6 rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Order</th>
               <th className="p-3 font-medium">Customer</th>
@@ -48,7 +48,7 @@ export default async function AdminOrdersPage() {
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {(orders ?? []).map((order: any) => (
               <tr key={order.id}>
                 <td className="p-3 font-medium text-ink-950">

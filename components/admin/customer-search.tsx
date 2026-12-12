@@ -51,9 +51,9 @@ export function CustomerSearch({ initialCustomers }: { initialCustomers: Custome
         className="w-full max-w-md border border-ink-950/15 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
       />
 
-      <div className="mt-4 border border-ink-950/10">
+      <div className="mt-4 rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Name</th>
               <th className="p-3 font-medium">Contact</th>
@@ -61,7 +61,7 @@ export function CustomerSearch({ initialCustomers }: { initialCustomers: Custome
               <th className="p-3 font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {customers.map((c) => {
               const site = Array.isArray(c.sites) ? c.sites[0] : c.sites;
               return (
@@ -71,7 +71,7 @@ export function CustomerSearch({ initialCustomers }: { initialCustomers: Custome
                       {c.full_name}
                     </Link>
                     {c.is_agent && (
-                      <span className="ml-2 text-xs px-1.5 py-0.5 bg-signal-500/10 text-signal-500 rounded-sm">Agent</span>
+                      <span className="ml-2 text-xs px-1.5 py-0.5 bg-signal-500/10 text-signal-500 rounded-xl">Agent</span>
                     )}
                   </td>
                   <td className="p-3 text-ink-800/70">{c.phone ?? c.email ?? '—'}</td>

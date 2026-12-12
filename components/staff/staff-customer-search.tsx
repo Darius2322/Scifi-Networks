@@ -33,9 +33,9 @@ export function StaffCustomerSearch({ initialCustomers }: { initialCustomers: Cu
         placeholder="Search by name, phone, or email…"
         className="w-full max-w-md border border-ink-950/15 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
       />
-      <div className="mt-4 border border-ink-950/10">
+      <div className="mt-4 rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Name</th>
               <th className="p-3 font-medium">Contact</th>
@@ -43,7 +43,7 @@ export function StaffCustomerSearch({ initialCustomers }: { initialCustomers: Cu
               <th className="p-3 font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {customers.map((c) => (
               <tr key={c.id}>
                 <td className="p-3">

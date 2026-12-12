@@ -89,7 +89,7 @@ export function NotificationBell({ variant = 'default' }: { variant?: 'default' 
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 max-h-96 overflow-y-auto border border-ink-950/10 bg-paper-100 shadow-lg z-30">
+        <div className="absolute right-0 mt-2 w-80 max-h-96 overflow-y-auto rounded-xl border border-paper-200 bg-paper-100 shadow-lg z-30">
           {notifications.length === 0 ? (
             <p className="p-4 text-sm text-ink-800/60">No notifications yet.</p>
           ) : (

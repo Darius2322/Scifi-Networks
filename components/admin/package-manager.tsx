@@ -24,9 +24,9 @@ export function PackageManager({ initialPackages, sites }: { initialPackages: Pa
 
   return (
     <div className="grid lg:grid-cols-[1fr_360px] gap-8">
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Package</th>
               <th className="p-3 font-medium">Speed</th>
@@ -35,7 +35,7 @@ export function PackageManager({ initialPackages, sites }: { initialPackages: Pa
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {initialPackages.map((pkg) => (
               <PackageRow
                 key={pkg.id}
@@ -61,7 +61,7 @@ export function PackageManager({ initialPackages, sites }: { initialPackages: Pa
         </table>
       </div>
 
-      <div className="border border-ink-950/10 p-5 h-fit">
+      <div className="rounded-xl border border-paper-200 p-5 h-fit">
         <h2 className="font-medium text-ink-950">Add a package</h2>
         <div className="mt-4">
           <CreatePackageForm sites={sites} onCreated={() => router.refresh()} />
@@ -204,7 +204,7 @@ function CreatePackageForm({ sites, onCreated }: { sites: Site[]; onCreated: () 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
       >
         {submitting ? 'Adding…' : 'Add package'}
       </button>
@@ -287,7 +287,7 @@ function EditPackageForm({ pkg, sites, onSaved, onCancel }: { pkg: Package; site
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+          className="inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
         >
           {submitting ? 'Saving…' : 'Save changes'}
         </button>

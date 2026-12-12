@@ -61,7 +61,7 @@ export function SecuritySettings({ existingFactorId }: { existingFactorId: strin
   }
 
   return (
-    <div className="border border-ink-950/10 p-5 space-y-4">
+    <div className="rounded-xl border border-paper-200 p-5 space-y-4">
       {error && <p className="border border-status-bad/30 bg-status-bad/5 p-2.5 text-xs text-status-bad">{error}</p>}
       {success && <p className="border border-status-good/30 bg-status-good/5 p-2.5 text-xs text-status-good">{success}</p>}
 
@@ -77,7 +77,7 @@ export function SecuritySettings({ existingFactorId }: { existingFactorId: strin
       {!factorId && !qrCode && (
         <div>
           <p className="text-sm text-ink-800/70">Add an extra layer of security using an authenticator app (Google Authenticator, Authy, etc).</p>
-          <button onClick={startEnroll} disabled={submitting} className="mt-3 bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
+          <button onClick={startEnroll} disabled={submitting} className="rounded-xl mt-3 bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
             {submitting ? 'Starting…' : 'Enable 2FA'}
           </button>
         </div>
@@ -86,7 +86,7 @@ export function SecuritySettings({ existingFactorId }: { existingFactorId: strin
       {qrCode && (
         <form onSubmit={handleVerify} className="space-y-3">
           <p className="text-sm text-ink-800/80">Scan this code with your authenticator app:</p>
-          <div className="border border-ink-950/10 p-3 inline-block" dangerouslySetInnerHTML={{ __html: qrCode }} />
+          <div className="rounded-xl border border-paper-200 p-3 inline-block" dangerouslySetInnerHTML={{ __html: qrCode }} />
           {secret && <p className="text-xs text-ink-800/50 font-mono break-all">Manual entry key: {secret}</p>}
           <input
             name="code"
@@ -97,7 +97,7 @@ export function SecuritySettings({ existingFactorId }: { existingFactorId: strin
             placeholder="Enter the 6-digit code to confirm"
             className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
           />
-          <button type="submit" disabled={submitting} className="bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
+          <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
             {submitting ? 'Confirming…' : 'Confirm and enable'}
           </button>
         </form>

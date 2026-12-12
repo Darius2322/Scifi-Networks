@@ -113,7 +113,7 @@ export function AgentReportIssueForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center justify-center rounded-sm bg-signal-500 px-5 py-3 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+        className="inline-flex items-center justify-center rounded-xl bg-signal-500 px-5 py-3 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
       >
         {submitting ? 'Submitting…' : 'Submit report'}
       </button>

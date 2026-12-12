@@ -49,9 +49,9 @@ export function VoucherManager({ initialVouchers, agents }: { initialVouchers: V
 
   return (
     <div className="grid lg:grid-cols-[1fr_360px] gap-8">
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Code</th>
               <th className="p-3 font-medium">Agent</th>
@@ -60,7 +60,7 @@ export function VoucherManager({ initialVouchers, agents }: { initialVouchers: V
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {initialVouchers.map((v) => {
               const agentName = Array.isArray(v.agents?.customers)
                 ? v.agents?.customers[0]?.full_name
@@ -146,7 +146,7 @@ export function VoucherManager({ initialVouchers, agents }: { initialVouchers: V
         </table>
       </div>
 
-      <div className="border border-ink-950/10 p-5 h-fit">
+      <div className="rounded-xl border border-paper-200 p-5 h-fit">
         <h2 className="font-medium text-ink-950">Issue a voucher</h2>
         <div className="mt-4">
           <IssueVoucherForm agents={agents} onIssued={() => router.refresh()} />
@@ -212,7 +212,7 @@ function BatchVoucherForm({ agents, onIssued }: { agents: Agent[]; onIssued: () 
       <input name="quantity" type="number" min="1" max="200" required placeholder="How many vouchers?" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
       <input name="value_kes" type="number" placeholder="Value per voucher (KES, optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
       <input name="expires_at" type="date" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <button type="submit" disabled={submitting} className="w-full bg-signal-500 text-white px-4 py-2.5 text-sm font-medium disabled:opacity-60">
+      <button type="submit" disabled={submitting} className="rounded-xl w-full bg-signal-500 text-white px-4 py-2.5 text-sm font-medium disabled:opacity-60">
         {submitting ? 'Creating…' : 'Create batch'}
       </button>
     </form>
@@ -313,7 +313,7 @@ function IssueVoucherForm({ agents, onIssued }: { agents: Agent[]; onIssued: () 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
       >
         {submitting ? 'Issuing…' : 'Issue voucher'}
       </button>

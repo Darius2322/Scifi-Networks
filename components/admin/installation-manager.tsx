@@ -46,9 +46,9 @@ export function InstallationManager({ initialInstallations, technicians }: { ini
         </select>
       </div>
 
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Ticket</th>
               <th className="p-3 font-medium">Customer</th>
@@ -57,7 +57,7 @@ export function InstallationManager({ initialInstallations, technicians }: { ini
               <th className="p-3 font-medium">Technician</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {filtered.map((inst) => {
               const site = Array.isArray(inst.sites) ? inst.sites[0] : inst.sites;
               const customer = Array.isArray(inst.customers) ? inst.customers[0] : inst.customers;

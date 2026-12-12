@@ -35,7 +35,7 @@ export default async function AdminPaymentsPage() {
     <AdminShell fullName={session.full_name}>
       <h1 className="font-display text-2xl font-semibold text-ink-950">Payments & Revenue</h1>
 
-      <div className="mt-6 border border-ink-950/10 p-5">
+      <div className="mt-6 rounded-xl border border-paper-200 p-5">
         <p className="text-sm text-ink-800/60">Total recorded revenue</p>
         <p className="mt-1 font-display text-3xl font-semibold text-ink-950">KES {totalRevenue.toLocaleString()}</p>
         <div className="mt-4">

@@ -36,7 +36,7 @@ export function CustomerNotesPanel({ customerId }: { customerId: string }) {
   }
 
   return (
-    <div className="border border-ink-950/10 p-5">
+    <div className="rounded-xl border border-paper-200 p-5">
       <h2 className="text-sm font-medium text-ink-950">Internal notes</h2>
       {loading ? (
         <p className="mt-2 text-sm text-ink-800/60">Loading…</p>
@@ -62,7 +62,7 @@ export function CustomerNotesPanel({ customerId }: { customerId: string }) {
           placeholder="Add a note visible to staff at this site…"
           className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
         />
-        <button type="submit" disabled={submitting} className="bg-signal-500 text-white px-3 py-1.5 text-xs font-medium disabled:opacity-60">
+        <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-3 py-1.5 text-xs font-medium disabled:opacity-60">
           {submitting ? 'Adding…' : 'Add note'}
         </button>
       </form>

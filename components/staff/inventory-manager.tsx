@@ -52,7 +52,7 @@ export function InventoryManager({
       )}
 
       {showAddItem && (
-        <div className="mb-6 border border-ink-950/10 p-5 max-w-md">
+        <div className="mb-6 rounded-xl border border-paper-200 p-5 max-w-md">
           <AddItemForm
             onCreated={() => {
               setShowAddItem(false);
@@ -62,9 +62,9 @@ export function InventoryManager({
         </div>
       )}
 
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Item</th>
               <th className="p-3 font-medium">SKU</th>
@@ -72,7 +72,7 @@ export function InventoryManager({
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {initialItems.map((item) => (
               <ItemRow
                 key={item.id}
@@ -227,7 +227,7 @@ function ItemDetail({ item, canManageStock, onChanged }: { item: Item; canManage
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
           >
             {submitting ? 'Recording…' : 'Record movement'}
           </button>
@@ -300,7 +300,7 @@ function AddItemForm({ onCreated }: { onCreated: () => void }) {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
       >
         {submitting ? 'Adding…' : 'Add item'}
       </button>

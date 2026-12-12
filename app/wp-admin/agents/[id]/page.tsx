@@ -69,7 +69,7 @@ export default async function AdminAgentDetailPage({ params }: { params: { id: s
       </div>
 
       <div className="mt-8 grid lg:grid-cols-[1fr_320px] gap-8">
-        <div className="border border-ink-950/10 p-5">
+        <div className="rounded-xl border border-paper-200 p-5">
           <h2 className="text-sm font-medium text-ink-950">Activity</h2>
           {timeline.length === 0 ? (
             <p className="mt-2 text-sm text-ink-800/60">No activity recorded yet.</p>
@@ -86,7 +86,7 @@ export default async function AdminAgentDetailPage({ params }: { params: { id: s
         </div>
 
         <div className="space-y-5">
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="text-sm font-medium text-ink-950">Responsibilities</h2>
             <ul className="mt-2 space-y-1.5">
               {(agent.responsibilities ?? []).map((r: string) => (
@@ -99,7 +99,7 @@ export default async function AdminAgentDetailPage({ params }: { params: { id: s
           </div>
 
           {lastVoucher && (
-            <div className="border border-ink-950/10 p-5">
+            <div className="rounded-xl border border-paper-200 p-5">
               <h2 className="text-sm font-medium text-ink-950">Last voucher</h2>
               <p className="mt-2 font-medium text-ink-950">{lastVoucher.code}</p>
               <p className="text-sm text-ink-800/60 capitalize">
@@ -115,7 +115,7 @@ export default async function AdminAgentDetailPage({ params }: { params: { id: s
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="border border-ink-950/10 p-4">
+    <div className="rounded-xl border border-paper-200 p-4">
       <p className="font-display text-2xl font-semibold text-ink-950">{value}</p>
       <p className="mt-1 text-xs text-ink-800/60">{label}</p>
     </div>

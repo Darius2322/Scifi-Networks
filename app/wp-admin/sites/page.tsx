@@ -31,9 +31,9 @@ export default async function AdminSitesPage() {
       </div>
 
       <div className="mt-6 grid lg:grid-cols-[1fr_360px] gap-8">
-        <div className="border border-ink-950/10">
+        <div className="rounded-xl border border-paper-200">
           <table className="w-full text-sm">
-            <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+            <thead className="border-b border-paper-200 text-left text-ink-800/60">
               <tr>
                 <th className="p-3 font-medium">Site</th>
                 <th className="p-3 font-medium">Manager</th>
@@ -41,7 +41,7 @@ export default async function AdminSitesPage() {
                 <th className="p-3 font-medium">Network</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-950/10">
+            <tbody className="divide-y divide-paper-200">
               {(sites ?? []).map((site) => (
                 <tr key={site.id}>
                   <td className="p-3">
@@ -69,7 +69,7 @@ export default async function AdminSitesPage() {
           </table>
         </div>
 
-        <div className="border border-ink-950/10 p-5 h-fit">
+        <div className="rounded-xl border border-paper-200 p-5 h-fit">
           <h2 className="font-medium text-ink-950">Add a site</h2>
           <div className="mt-4">
             <CreateSiteForm />

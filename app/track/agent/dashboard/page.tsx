@@ -28,14 +28,14 @@ export default async function AgentDashboardPage() {
     <AgentShell fullName={customer?.full_name ?? session.full_name}>
       <div className="grid lg:grid-cols-[1fr_320px] gap-8">
         <div className="space-y-8">
-          <section className="border border-ink-950/10 p-6">
+          <section className="rounded-xl border border-paper-200 p-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-ink-800/60">Site</p>
                 <p className="font-display text-xl font-semibold text-ink-950">{site?.name ?? '—'}</p>
               </div>
               <span
-                className={`text-xs px-2 py-1 rounded-sm ${
+                className={`text-xs px-2 py-1 rounded-xl ${
                   site?.network_status === 'operational'
                     ? 'bg-status-good/10 text-status-good'
                     : 'bg-status-warn/10 text-status-warn'
@@ -47,7 +47,7 @@ export default async function AgentDashboardPage() {
             <p className="mt-2 text-sm text-ink-800/70">{agent.physical_location}</p>
           </section>
 
-          <section className="border border-ink-950/10 p-6">
+          <section className="rounded-xl border border-paper-200 p-6">
             <h2 className="font-medium text-ink-950">Your responsibilities</h2>
             <ul className="mt-3 space-y-2">
               {(agent.responsibilities ?? []).map((r: string) => (
@@ -59,13 +59,13 @@ export default async function AgentDashboardPage() {
             </ul>
           </section>
 
-          <section className="border border-ink-950/10 p-6">
+          <section className="rounded-xl border border-paper-200 p-6">
             <h2 className="font-medium text-ink-950">Voucher history</h2>
             {vouchers.length === 0 ? (
               <p className="mt-3 text-sm text-ink-800/60">No vouchers issued yet.</p>
             ) : (
               <table className="mt-4 w-full text-sm">
-                <thead className="border-b border-ink-950/10 text-left text-ink-800/50">
+                <thead className="border-b border-paper-200 text-left text-ink-800/50">
                   <tr>
                     <th className="pb-2 font-medium">Code</th>
                     <th className="pb-2 font-medium">Status</th>
@@ -73,12 +73,12 @@ export default async function AgentDashboardPage() {
                     <th className="pb-2 font-medium">Expires</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-ink-950/10">
+                <tbody className="divide-y divide-paper-200">
                   {vouchers.map((v: any) => (
                     <tr key={v.id}>
                       <td className="py-2.5 font-medium text-ink-950">{v.code}</td>
                       <td className="py-2.5">
-                        <span className={`text-xs px-2 py-0.5 rounded-sm capitalize ${VOUCHER_STYLES[v.status] ?? ''}`}>
+                        <span className={`text-xs px-2 py-0.5 rounded-xl capitalize ${VOUCHER_STYLES[v.status] ?? ''}`}>
                           {v.status}
                         </span>
                       </td>
@@ -95,12 +95,12 @@ export default async function AgentDashboardPage() {
             )}
           </section>
 
-          <section className="border border-ink-950/10 p-6">
+          <section className="rounded-xl border border-paper-200 p-6">
             <h2 className="font-medium text-ink-950">Your reports</h2>
             {tickets.length === 0 ? (
               <p className="mt-3 text-sm text-ink-800/60">No reports submitted yet.</p>
             ) : (
-              <ul className="mt-4 divide-y divide-ink-950/10">
+              <ul className="mt-4 divide-y divide-paper-200">
                 {tickets.map((t: any) => (
                   <li key={t.id} className="py-3 flex items-center justify-between text-sm">
                     <div>
@@ -116,7 +116,7 @@ export default async function AgentDashboardPage() {
         </div>
 
         <aside>
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="text-sm font-medium text-ink-950">Latest available voucher</h2>
             {latestVoucher ? (
               <div className="mt-3">

@@ -42,7 +42,7 @@ export default async function AdminStaffDetailPage({ params }: { params: { id: s
       </p>
 
       <div className="mt-8 grid lg:grid-cols-[1fr_320px] gap-8">
-        <div className="border border-ink-950/10 p-5">
+        <div className="rounded-xl border border-paper-200 p-5">
           <h2 className="text-sm font-medium text-ink-950">Activity (audit trail)</h2>
           {(auditEntries ?? []).length === 0 ? (
             <p className="mt-2 text-sm text-ink-800/60">No recorded activity yet.</p>
@@ -60,7 +60,7 @@ export default async function AdminStaffDetailPage({ params }: { params: { id: s
 
         <div className="space-y-5">
           {profile && (profile.job_title || profile.employee_code) && (
-            <div className="border border-ink-950/10 p-5">
+            <div className="rounded-xl border border-paper-200 p-5">
               <h2 className="text-sm font-medium text-ink-950">Employment details</h2>
               {profile.job_title && <p className="mt-2 text-sm text-ink-800">{profile.job_title}</p>}
               {profile.employee_code && <p className="text-sm text-ink-800/60">ID: {profile.employee_code}</p>}
@@ -72,7 +72,7 @@ export default async function AdminStaffDetailPage({ params }: { params: { id: s
             </div>
           )}
 
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="text-sm font-medium text-ink-950">Assigned tasks</h2>
             {(tasks ?? []).length === 0 ? (
               <p className="mt-2 text-sm text-ink-800/60">No tasks assigned.</p>

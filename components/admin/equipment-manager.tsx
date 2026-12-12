@@ -39,7 +39,7 @@ export function EquipmentManager({ initialEquipment, sites }: { initialEquipment
       </div>
 
       {showAdd && (
-        <div className="mb-6 border border-ink-950/10 p-5 max-w-md">
+        <div className="mb-6 rounded-xl border border-paper-200 p-5 max-w-md">
           <AddEquipmentForm
             sites={sites}
             onCreated={() => {
@@ -50,9 +50,9 @@ export function EquipmentManager({ initialEquipment, sites }: { initialEquipment
         </div>
       )}
 
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Model</th>
               <th className="p-3 font-medium">Serial / MAC</th>
@@ -61,7 +61,7 @@ export function EquipmentManager({ initialEquipment, sites }: { initialEquipment
               <th className="p-3 font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {initialEquipment.map((eq) => {
               const site = Array.isArray(eq.sites) ? eq.sites[0] : eq.sites;
               const customer = Array.isArray(eq.customers) ? eq.customers[0] : eq.customers;
@@ -153,7 +153,7 @@ function AddEquipmentForm({ sites, onCreated }: { sites: Site[]; onCreated: () =
       </select>
       <input name="serial_number" placeholder="Serial number (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
       <input name="mac_address" placeholder="MAC address (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <button type="submit" disabled={submitting} className="bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
+      <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
         {submitting ? 'Adding…' : 'Add equipment'}
       </button>
     </form>

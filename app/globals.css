@@ -579,3 +579,8 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-photo img { animation: none !important; }
 }
+
+/* ===== ADMIN HOVER FIX ===== */
+/* In the dark theme signal-600 is a bright cyan (good for links). As a button
+   hover fill it would sit under white text, so give those buttons a deeper blue. */
+[data-theme='dark'] .hover\:bg-signal-600:hover { background-color: rgb(9 105 143); }

@@ -13,7 +13,7 @@ export default function AgentLoginPage() {
         <p className="text-center font-display text-xl font-semibold text-ink-950">SciFi Networks</p>
         <p className="text-center text-sm text-ink-800/60 mt-1">Agent Sign In</p>
 
-        <div className="mt-8 border border-ink-950/10 p-6">
+        <div className="mt-8 rounded-xl border border-paper-200 p-6">
           <AgentLoginForm />
         </div>
 

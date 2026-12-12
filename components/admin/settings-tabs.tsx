@@ -13,7 +13,7 @@ const TABS = [
 export function SettingsTabs() {
   const pathname = usePathname();
   return (
-    <div className="mt-4 flex flex-wrap gap-1 border-b border-ink-950/10">
+    <div className="mt-4 flex flex-wrap gap-1 border-b border-paper-200">
       {TABS.map((tab) => (
         <Link
           key={tab.href}

@@ -124,3 +124,47 @@ export const ArrowRightIcon = ({ className }: IconProps) => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
+
+export const PhoneIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <path d="M13 6h6l3 9-4.5 3a26 26 0 0 0 11 11L31 25l9 3v6a4 4 0 0 1-4 4C20 38 8 26 9 10a4 4 0 0 1 4-4z" />
+  </Svg>
+);
+
+export const MailIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <rect x="5" y="9" width="38" height="30" rx="4" />
+    <path d="M6 12l18 14 18-14" />
+  </Svg>
+);
+
+export const ClockIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <circle cx="24" cy="24" r="18" />
+    <path d="M24 13v11l7 5" />
+  </Svg>
+);
+
+export const ChatIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <path d="M6 10a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-9 8v-8h-1a4 4 0 0 1-4-4V10z" />
+    <path d="M15 17h18M15 24h11" />
+  </Svg>
+);
+
+export const QuestionIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <circle cx="24" cy="24" r="18" />
+    <path d="M18.5 19a5.5 5.5 0 1 1 8 4.9c-1.6.9-2.5 1.9-2.5 3.6" />
+    <circle cx="24" cy="33" r="1.4" fill="currentColor" />
+  </Svg>
+);
+
+export const UsersIcon = ({ className }: IconProps) => (
+  <Svg className={className}>
+    <circle cx="17" cy="16" r="6" />
+    <path d="M5 40c0-7 5-12 12-12s12 5 12 12" />
+    <circle cx="33" cy="18" r="5" />
+    <path d="M32 28c6 0 11 4 11 11" />
+  </Svg>
+);

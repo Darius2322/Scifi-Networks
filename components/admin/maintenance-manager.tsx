@@ -30,7 +30,7 @@ export function MaintenanceManager({ initialNotices, sites }: { initialNotices: 
       </div>
 
       {showCreate && (
-        <div className="mb-6 border border-ink-950/10 p-5 max-w-lg">
+        <div className="mb-6 rounded-xl border border-paper-200 p-5 max-w-lg">
           <CreateNoticeForm
             sites={sites}
             onCreated={() => {
@@ -41,9 +41,9 @@ export function MaintenanceManager({ initialNotices, sites }: { initialNotices: 
         </div>
       )}
 
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Notice</th>
               <th className="p-3 font-medium">Site</th>
@@ -52,7 +52,7 @@ export function MaintenanceManager({ initialNotices, sites }: { initialNotices: 
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {initialNotices.map((n) => {
               const site = Array.isArray(n.sites) ? n.sites[0] : n.sites;
               return (
@@ -162,7 +162,7 @@ function CreateNoticeForm({ sites, onCreated }: { sites: Site[]; onCreated: () =
         <input type="checkbox" name="is_published" className="h-4 w-4" />
         Publish immediately
       </label>
-      <button type="submit" disabled={submitting} className="bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
+      <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
         {submitting ? 'Creating…' : 'Create notice'}
       </button>
     </form>

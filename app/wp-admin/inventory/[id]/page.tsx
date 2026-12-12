@@ -38,17 +38,17 @@ export default async function AdminInventoryItemPage({ params }: { params: { id:
       </p>
 
       <div className="mt-6 grid grid-cols-3 gap-4 max-w-lg">
-        <div className="border border-ink-950/10 p-4">
+        <div className="rounded-xl border border-paper-200 p-4">
           <p className={`font-display text-2xl font-semibold ${isLow ? 'text-status-warn' : 'text-ink-950'}`}>
             {item.current_stock} {item.unit}
           </p>
           <p className="mt-1 text-xs text-ink-800/60">Current stock</p>
         </div>
-        <div className="border border-ink-950/10 p-4">
+        <div className="rounded-xl border border-paper-200 p-4">
           <p className="font-display text-2xl font-semibold text-ink-950">{item.minimum_stock}</p>
           <p className="mt-1 text-xs text-ink-800/60">Minimum level</p>
         </div>
-        <div className="border border-ink-950/10 p-4">
+        <div className="rounded-xl border border-paper-200 p-4">
           <p className="font-display text-2xl font-semibold text-ink-950 capitalize">{item.condition}</p>
           <p className="mt-1 text-xs text-ink-800/60">Condition</p>
         </div>
@@ -56,12 +56,12 @@ export default async function AdminInventoryItemPage({ params }: { params: { id:
 
       {item.description && <p className="mt-6 text-sm text-ink-800/80 max-w-lg">{item.description}</p>}
 
-      <div className="mt-8 border border-ink-950/10">
-        <div className="p-4 border-b border-ink-950/10">
+      <div className="mt-8 rounded-xl border border-paper-200">
+        <div className="p-4 border-b border-paper-200">
           <h2 className="text-sm font-medium text-ink-950">Full movement history</h2>
         </div>
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Action</th>
               <th className="p-3 font-medium">Quantity</th>
@@ -71,7 +71,7 @@ export default async function AdminInventoryItemPage({ params }: { params: { id:
               <th className="p-3 font-medium">When</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {(transactions ?? []).map((t) => (
               <tr key={t.id}>
                 <td className="p-3 capitalize text-ink-950">{t.action.replace('_', ' ')}</td>

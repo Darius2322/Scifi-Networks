@@ -32,7 +32,7 @@ export default async function StaffDashboardPage() {
           {installations.length === 0 ? (
             <EmptyState text="No pending installations." />
           ) : (
-            <ul className="divide-y divide-ink-950/10">
+            <ul className="divide-y divide-paper-200">
               {installations.map((i: any) => {
                 const customer = Array.isArray(i.customers) ? i.customers[0] : i.customers;
                 return (
@@ -50,7 +50,7 @@ export default async function StaffDashboardPage() {
           {openTickets.length === 0 ? (
             <EmptyState text="No open tickets." />
           ) : (
-            <ul className="divide-y divide-ink-950/10">
+            <ul className="divide-y divide-paper-200">
               {openTickets.map((t: any) => (
                 <li key={t.id} className="py-2.5 text-sm">
                   <p className="font-medium text-ink-950">{t.subject}</p>
@@ -67,7 +67,7 @@ export default async function StaffDashboardPage() {
           {lowStockItems.length === 0 ? (
             <EmptyState text="Stock levels are healthy." />
           ) : (
-            <ul className="divide-y divide-ink-950/10">
+            <ul className="divide-y divide-paper-200">
               {lowStockItems.map((item) => (
                 <li key={item.id} className="py-2.5 text-sm">
                   <p className="font-medium text-ink-950">{item.name}</p>
@@ -86,7 +86,7 @@ export default async function StaffDashboardPage() {
 
 function Panel({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
   return (
-    <div className="border border-ink-950/10 p-5">
+    <div className="rounded-xl border border-paper-200 p-5">
       <div className="flex items-center justify-between">
         <h2 className="text-sm font-medium text-ink-950">{title}</h2>
         <span className="text-xs text-ink-800/50">{count}</span>

@@ -21,9 +21,9 @@ export function ProductManager({ initialProducts }: { initialProducts: Product[]
 
   return (
     <div className="grid lg:grid-cols-[1fr_360px] gap-8">
-      <div className="border border-ink-950/10">
+      <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Product</th>
               <th className="p-3 font-medium">Category</th>
@@ -33,7 +33,7 @@ export function ProductManager({ initialProducts }: { initialProducts: Product[]
               <th className="p-3 font-medium"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {initialProducts.map((product) => (
               <ProductRow
                 key={product.id}
@@ -58,7 +58,7 @@ export function ProductManager({ initialProducts }: { initialProducts: Product[]
         </table>
       </div>
 
-      <div className="border border-ink-950/10 p-5 h-fit">
+      <div className="rounded-xl border border-paper-200 p-5 h-fit">
         <h2 className="font-medium text-ink-950">Add a product</h2>
         <div className="mt-4">
           <CreateProductForm onCreated={() => router.refresh()} />
@@ -187,7 +187,7 @@ function CreateProductForm({ onCreated }: { onCreated: () => void }) {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+        className="w-full inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
       >
         {submitting ? 'Adding…' : 'Add product'}
       </button>
@@ -256,7 +256,7 @@ function EditProductForm({ product, onSaved, onCancel }: { product: Product; onS
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center rounded-sm bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+          className="inline-flex items-center justify-center rounded-xl bg-signal-500 px-4 py-2.5 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
         >
           {submitting ? 'Saving…' : 'Save changes'}
         </button>

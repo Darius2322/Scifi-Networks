@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PasswordField } from '@/components/ui/password-field';
+import { BrandEmblem3D } from '@/components/brand/brand-emblem-3d';
+import { BrandLogo } from '@/components/brand/brand-mark';
 
 export default function ChangePasswordPage() {
   const router = useRouter();
@@ -44,12 +46,15 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ink-950 flex items-center justify-center px-5">
+    <div className="min-h-screen bg-surface-dark flex items-center justify-center px-5">
       <div className="w-full max-w-sm">
-        <p className="text-center font-display text-xl font-semibold text-white">SciFi Networks</p>
-        <p className="text-center text-sm text-paper-200/60 mt-1">Set a new password to continue</p>
+        <div className="flex flex-col items-center">
+          <BrandEmblem3D size={96} />
+          <BrandLogo height={28} tone="onDark" className="mt-3" />
+        </div>
+        <p className="text-center text-sm text-white/60 mt-2">Set a new password to continue</p>
 
-        <form onSubmit={handleSubmit} className="mt-8 bg-paper-50 p-6 space-y-5" noValidate>
+        <form onSubmit={handleSubmit} className="mt-8 rounded-2xl border border-paper-200 bg-paper-100 p-6 space-y-5" noValidate>
           {error && (
             <p role="alert" className="border border-status-bad/30 bg-status-bad/5 p-3 text-sm text-status-bad">
               {error}
@@ -60,7 +65,7 @@ export default function ChangePasswordPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full inline-flex items-center justify-center rounded-sm bg-signal-500 px-5 py-3 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center rounded-xl bg-signal-500 px-5 py-3 text-sm font-medium text-white hover:bg-signal-600 transition-colors disabled:opacity-60"
           >
             {submitting ? 'Saving…' : 'Set password and continue'}
           </button>

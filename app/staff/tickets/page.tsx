@@ -28,16 +28,16 @@ export default async function StaffTicketsPage() {
     <StaffShell fullName={session.full_name} role={session.role}>
       <h1 className="font-display text-2xl font-semibold text-ink-950">Tickets</h1>
 
-      <div className="mt-6 border border-ink-950/10">
+      <div className="mt-6 rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Ticket</th>
               <th className="p-3 font-medium">Priority</th>
               <th className="p-3 font-medium">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {(tickets ?? []).map((t: any) => (
               <tr key={t.id}>
                 <td className="p-3">

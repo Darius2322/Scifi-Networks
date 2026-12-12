@@ -79,7 +79,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
       <div className="mt-6 grid lg:grid-cols-[1fr_320px] gap-8">
         <div className="space-y-6">
           {ticket.description && (
-            <div className="border border-ink-950/10 p-5">
+            <div className="rounded-xl border border-paper-200 p-5">
               <h2 className="text-sm font-medium text-ink-950">Description</h2>
               <p className="mt-2 text-sm text-ink-800/80">{ticket.description}</p>
               {ticket.location_text && <p className="mt-2 text-sm text-ink-800/60">Location: {ticket.location_text}</p>}
@@ -88,7 +88,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
                   {attachments.map((a) => (
                     <a key={a.id} href={a.url ?? '#'} target="_blank" rel="noopener noreferrer" className="block">
                       {a.url ? (
-                        <img src={a.url} alt={a.file_name} className="h-20 w-20 object-cover border border-ink-950/10" />
+                        <img src={a.url} alt={a.file_name} className="h-20 w-20 object-cover rounded-xl border border-paper-200" />
                       ) : (
                         <span className="text-xs text-ink-800/50">{a.file_name}</span>
                       )}
@@ -99,7 +99,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
             </div>
           )}
 
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="text-sm font-medium text-ink-950">Activity</h2>
             {updates.length === 0 ? (
               <p className="mt-2 text-sm text-ink-800/60">No updates yet.</p>
@@ -122,7 +122,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
         </div>
 
         <div className="space-y-5">
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="text-sm font-medium text-ink-950">Status</h2>
             <select
               defaultValue={ticket.status}
@@ -197,7 +197,7 @@ function AddUpdateForm({ basePath, ticketId, onAdded }: { basePath: string; tick
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-5 border-t border-ink-950/10 pt-4 space-y-2">
+    <form onSubmit={handleSubmit} className="mt-5 border-t border-paper-200 pt-4 space-y-2">
       <textarea
         name="message"
         rows={2}
@@ -213,7 +213,7 @@ function AddUpdateForm({ basePath, ticketId, onAdded }: { basePath: string; tick
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center justify-center rounded-sm bg-signal-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-signal-600 disabled:opacity-60"
+          className="inline-flex items-center justify-center rounded-xl bg-signal-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-signal-600 disabled:opacity-60"
         >
           {submitting ? 'Adding…' : 'Add update'}
         </button>

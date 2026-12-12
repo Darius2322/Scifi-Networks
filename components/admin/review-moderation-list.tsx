@@ -23,9 +23,9 @@ export function ReviewModerationList({ initialReviews }: { initialReviews: Revie
   }
 
   return (
-    <div className="border border-ink-950/10">
+    <div className="rounded-xl border border-paper-200">
       <table className="w-full text-sm">
-        <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+        <thead className="border-b border-paper-200 text-left text-ink-800/60">
           <tr>
             <th className="p-3 font-medium">Review</th>
             <th className="p-3 font-medium">Rating</th>
@@ -33,7 +33,7 @@ export function ReviewModerationList({ initialReviews }: { initialReviews: Revie
             <th className="p-3 font-medium"></th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-ink-950/10">
+        <tbody className="divide-y divide-paper-200">
           {reviews.map((r) => (
             <tr key={r.id}>
               <td className="p-3">

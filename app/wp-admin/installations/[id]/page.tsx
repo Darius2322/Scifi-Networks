@@ -43,7 +43,7 @@ export default async function AdminInstallationDetailPage({ params }: { params: 
 
       <div className="mt-8 grid lg:grid-cols-[1fr_320px] gap-8">
         <div className="space-y-6">
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="text-sm font-medium text-ink-950">Customer</h2>
             <p className="mt-2 text-ink-950 font-medium">{customer?.full_name ?? '—'}</p>
             <p className="text-sm text-ink-800/70">
@@ -52,7 +52,7 @@ export default async function AdminInstallationDetailPage({ params }: { params: 
             <p className="text-sm text-ink-800/70">{customer?.estate_area}</p>
           </div>
 
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="text-sm font-medium text-ink-950">Request details</h2>
             <dl className="mt-3 grid grid-cols-2 gap-4 text-sm">
               <div>
@@ -85,7 +85,7 @@ export default async function AdminInstallationDetailPage({ params }: { params: 
           </div>
         </div>
 
-        <div className="border border-ink-950/10 p-5">
+        <div className="rounded-xl border border-paper-200 p-5">
           <h2 className="text-sm font-medium text-ink-950">Timeline</h2>
           <ul className="mt-3 space-y-3 max-h-96 overflow-y-auto">
             {timeline.map((item, i) => (

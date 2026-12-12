@@ -39,7 +39,7 @@ export default async function AdminSiteDetailPage({ params }: { params: { id: st
         <div>
           <h1 className="font-display text-2xl font-semibold text-ink-950">{site.name}</h1>
           {site.is_main_warehouse && (
-            <span className="mt-1 inline-block text-xs px-2 py-0.5 bg-signal-500/10 text-signal-500 rounded-sm">
+            <span className="mt-1 inline-block text-xs px-2 py-0.5 bg-signal-500/10 text-signal-500 rounded-xl">
               Main warehouse
             </span>
           )}
@@ -57,7 +57,7 @@ export default async function AdminSiteDetailPage({ params }: { params: { id: st
           <Link href={`/wp-admin/installations`} className="border border-ink-950/15 px-3 py-2 text-xs font-medium text-ink-950">
             View installations
           </Link>
-          <Link href={`/wp-admin/staff`} className="bg-signal-500 text-white px-3 py-2 text-xs font-medium">
+          <Link href={`/wp-admin/staff`} className="rounded-xl bg-signal-500 text-white px-3 py-2 text-xs font-medium">
             Add staff to this site
           </Link>
         </div>
@@ -73,12 +73,12 @@ export default async function AdminSiteDetailPage({ params }: { params: { id: st
             <StatCard label="Pending installs" value={pendingInstallations?.count ?? 0} />
           </div>
 
-          <div className="border border-ink-950/10 p-5">
+          <div className="rounded-xl border border-paper-200 p-5">
             <h2 className="font-medium text-ink-950">Staff at this site</h2>
             {(staffAtSite ?? []).length === 0 ? (
               <p className="mt-2 text-sm text-ink-800/60">No staff assigned to this site yet.</p>
             ) : (
-              <ul className="mt-3 divide-y divide-ink-950/10">
+              <ul className="mt-3 divide-y divide-paper-200">
                 {staffAtSite!.map((s: any) => (
                   <li key={s.id} className="py-2 flex items-center justify-between text-sm">
                     <span className="text-ink-950">{s.full_name}</span>
@@ -90,7 +90,7 @@ export default async function AdminSiteDetailPage({ params }: { params: { id: st
           </div>
         </div>
 
-        <div className="border border-ink-950/10 p-5 h-fit">
+        <div className="rounded-xl border border-paper-200 p-5 h-fit">
           <h2 className="font-medium text-ink-950">Site settings</h2>
           <div className="mt-4">
             <SiteEditForm site={site} eligibleManagers={eligibleManagers ?? []} />
@@ -103,7 +103,7 @@ export default async function AdminSiteDetailPage({ params }: { params: { id: st
 
 function StatCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="border border-ink-950/10 p-4">
+    <div className="rounded-xl border border-paper-200 p-4">
       <p className="font-display text-2xl font-semibold text-ink-950">{value}</p>
       <p className="mt-1 text-xs text-ink-800/60">{label}</p>
     </div>

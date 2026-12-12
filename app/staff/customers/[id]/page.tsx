@@ -27,12 +27,12 @@ export default async function StaffCustomerDetailPage({ params }: { params: { id
       </p>
 
       <div className="mt-8 grid lg:grid-cols-3 gap-5">
-        <div className="border border-ink-950/10 p-5">
+        <div className="rounded-xl border border-paper-200 p-5">
           <h2 className="text-sm font-medium text-ink-950">Installations</h2>
           {(installations ?? []).length === 0 ? (
             <p className="mt-2 text-sm text-ink-800/60">None yet.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-ink-950/10">
+            <ul className="mt-2 divide-y divide-paper-200">
               {installations!.map((i) => (
                 <li key={i.id} className="py-2.5 text-sm">
                   <p className="font-medium text-ink-950">{i.ticket_number}</p>
@@ -43,12 +43,12 @@ export default async function StaffCustomerDetailPage({ params }: { params: { id
           )}
         </div>
 
-        <div className="border border-ink-950/10 p-5">
+        <div className="rounded-xl border border-paper-200 p-5">
           <h2 className="text-sm font-medium text-ink-950">Tickets</h2>
           {(tickets ?? []).length === 0 ? (
             <p className="mt-2 text-sm text-ink-800/60">None yet.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-ink-950/10">
+            <ul className="mt-2 divide-y divide-paper-200">
               {tickets!.map((t) => (
                 <li key={t.id} className="py-2.5 text-sm">
                   <p className="font-medium text-ink-950">{t.subject}</p>

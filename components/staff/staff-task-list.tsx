@@ -28,7 +28,7 @@ export function StaffTaskList({ initialTasks }: { initialTasks: Task[] }) {
 
   if (tasks.length === 0) {
     return (
-      <div className="border border-ink-950/10 p-8 text-center">
+      <div className="rounded-xl border border-paper-200 p-8 text-center">
         <p className="text-sm text-ink-800/60">No tasks assigned yet.</p>
       </div>
     );
@@ -39,7 +39,7 @@ export function StaffTaskList({ initialTasks }: { initialTasks: Task[] }) {
       {tasks.map((task) => {
         const site = Array.isArray(task.sites) ? task.sites[0] : task.sites;
         return (
-          <div key={task.id} className="border border-ink-950/10 p-5">
+          <div key={task.id} className="rounded-xl border border-paper-200 p-5">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="font-medium text-ink-950">{task.title}</p>

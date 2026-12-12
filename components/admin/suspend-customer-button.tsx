@@ -32,7 +32,7 @@ export function SuspendCustomerButton({ customerId, isSuspended }: { customerId:
     <button
       onClick={handleClick}
       disabled={submitting}
-      className={`inline-flex items-center rounded-sm px-4 py-2 text-sm font-medium transition-colors disabled:opacity-60 ${
+      className={`inline-flex items-center rounded-xl px-4 py-2 text-sm font-medium transition-colors disabled:opacity-60 ${
         isSuspended
           ? 'bg-status-good/10 text-status-good hover:bg-status-good/20'
           : 'bg-status-bad/10 text-status-bad hover:bg-status-bad/20'

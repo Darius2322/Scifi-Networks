@@ -79,7 +79,7 @@ export default async function AdminAnalyticsPage() {
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="border border-ink-950/10 p-5">
+    <div className="rounded-xl border border-paper-200 p-5">
       <h2 className="text-sm font-medium text-ink-950">{title}</h2>
       <div className="mt-4">{children}</div>
     </div>

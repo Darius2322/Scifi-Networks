@@ -28,9 +28,9 @@ export default async function AdminAuditLogsPage() {
         <p className="text-xs text-ink-800/50">Read-only · entries cannot be edited or deleted</p>
       </div>
 
-      <div className="mt-6 border border-ink-950/10">
+      <div className="mt-6 rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">When</th>
               <th className="p-3 font-medium">Actor</th>
@@ -38,7 +38,7 @@ export default async function AdminAuditLogsPage() {
               <th className="p-3 font-medium">Site</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {(logs ?? []).map((log) => {
               const site = Array.isArray(log.sites) ? log.sites[0] : log.sites;
               return (

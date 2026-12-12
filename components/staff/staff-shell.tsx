@@ -35,7 +35,7 @@ export function StaffShell({
 
   return (
     <div className="min-h-screen bg-paper-50">
-      <header className="border-b border-ink-950/10 bg-surface-dark text-white">
+      <header className="border-b border-paper-200 bg-surface-dark text-white">
         <div className="container-page flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
             <BrandLogo height={34} tone="onDark" />

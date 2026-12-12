@@ -38,9 +38,9 @@ export default async function AdminReportsPage() {
       <h1 className="font-display text-2xl font-semibold text-ink-950">Reports</h1>
       <p className="mt-2 text-sm text-ink-800/70">Per-site summary across installations, tickets, and vouchers.</p>
 
-      <div className="mt-6 border border-ink-950/10">
+      <div className="mt-6 rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-ink-950/10 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 text-left text-ink-800/60">
             <tr>
               <th className="p-3 font-medium">Site</th>
               <th className="p-3 font-medium">Installations</th>
@@ -51,7 +51,7 @@ export default async function AdminReportsPage() {
               <th className="p-3 font-medium">Vouchers used</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-ink-950/10">
+          <tbody className="divide-y divide-paper-200">
             {bySite.map((row) => (
               <tr key={row.name}>
                 <td className="p-3 font-medium text-ink-950">{row.name}</td>

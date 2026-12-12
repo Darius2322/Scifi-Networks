@@ -82,7 +82,7 @@ export function GlobalSearch() {
           className="w-full border border-ink-950/15 bg-paper-50 px-3 py-1.5 text-sm focus:border-signal-500"
         />
         {open && results.length > 0 && (
-          <div className="absolute left-0 right-0 mt-1 max-h-80 overflow-y-auto border border-ink-950/10 bg-paper-100 shadow-lg z-20">
+          <div className="absolute left-0 right-0 mt-1 max-h-80 overflow-y-auto rounded-xl border border-paper-200 bg-paper-100 shadow-lg z-20">
             {results.map((r, i) => (
               <button
                 key={i}
@@ -102,13 +102,13 @@ export function GlobalSearch() {
 
       {paletteOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center pt-24" onClick={() => setPaletteOpen(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-lg bg-paper-100 border border-ink-950/10 shadow-2xl">
+          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-lg bg-paper-100 rounded-xl border border-paper-200 shadow-2xl">
             <input
               ref={paletteInputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Jump to a customer, ticket, agent, page…"
-              className="w-full border-b border-ink-950/10 bg-transparent px-4 py-3.5 text-base focus:outline-none"
+              className="w-full border-b border-paper-200 bg-transparent px-4 py-3.5 text-base focus:outline-none"
             />
             <div className="max-h-96 overflow-y-auto">
               {results.length === 0 ? (
