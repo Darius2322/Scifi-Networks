@@ -28,7 +28,7 @@ export default async function AdminStaffDetailPage({ params }: { params: { id: s
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">{staff.full_name}</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">{staff.full_name}</h1>
       <p className="mt-1 text-sm text-ink-800/70">
         {staff.username && `@${staff.username} · `}{staff.email} {staff.phone && `· ${staff.phone}`}
       </p>

@@ -7,11 +7,10 @@ alter table vouchers add column if not exists reserved_by uuid references app_us
 alter table vouchers add column if not exists reserved_at timestamptz;
 alter table vouchers add column if not exists reservation_expires_at timestamptz;
 
--- Widen the status check to include 'reserved' (Postgres requires dropping
--- and recreating a check constraint rather than altering it in place).
-alter table vouchers drop constraint if exists vouchers_status_check;
-alter table vouchers add constraint vouchers_status_check
-  check (status in ('available', 'reserved', 'used', 'expired', 'cancelled'));
+-- NOTE: vouchers.status is the ENUM voucher_status (see 001), not text with a
+-- check constraint. Its 'reserved' value must be added in its own step BEFORE
+-- this file runs (Postgres cannot use a new enum value in the same
+-- transaction): see 008a_voucher_reserved_status.sql.
 
 -- ----------------------------------------------------------------------------
 -- Atomically reserve an available voucher. Row-level lock prevents two staff

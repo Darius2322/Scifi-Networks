@@ -17,7 +17,7 @@ export default async function AdminMaintenancePage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Maintenance Notices</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Maintenance Notices</h1>
       <div className="mt-6">
         <MaintenanceManager initialNotices={notices ?? []} sites={sites ?? []} />
       </div>

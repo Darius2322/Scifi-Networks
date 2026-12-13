@@ -20,7 +20,7 @@ export default async function StaffInventoryPage() {
 
   return (
     <StaffShell fullName={session.full_name} role={session.role}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Inventory</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Inventory</h1>
       <div className="mt-6">
         <InventoryManager initialItems={items ?? []} canManageStock={canManageStock} siteId={session.site_id} />
       </div>

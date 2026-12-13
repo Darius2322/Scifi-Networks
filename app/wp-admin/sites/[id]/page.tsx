@@ -37,7 +37,7 @@ export default async function AdminSiteDetailPage({ params }: { params: { id: st
     <AdminShell fullName={session.full_name}>
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink-950">{site.name}</h1>
+          <h1 className="text-4xl font-semibold text-ink-950">{site.name}</h1>
           {site.is_main_warehouse && (
             <span className="mt-1 inline-block text-xs px-2 py-0.5 bg-signal-500/10 text-signal-500 rounded-xl">
               Main warehouse

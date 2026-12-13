@@ -18,7 +18,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Settings</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Settings</h1>
       <SettingsTabs />
       <p className="mt-4 text-sm text-ink-800/70">
         Contact details, social links, and legal text shown across the public site.

@@ -21,7 +21,7 @@ export default async function AdminInstallationsPage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Installations</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Installations</h1>
       <div className="mt-6">
         <InstallationManager initialInstallations={installations ?? []} technicians={technicians ?? []} />
       </div>

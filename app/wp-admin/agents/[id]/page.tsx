@@ -52,7 +52,7 @@ export default async function AdminAgentDetailPage({ params }: { params: { id: s
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">{customer?.full_name ?? 'Agent'}</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">{customer?.full_name ?? 'Agent'}</h1>
       <p className="mt-1 text-sm text-ink-800/70">
         {customer?.phone} {customer?.email && `· ${customer.email}`} · {site?.name ?? '—'}
       </p>

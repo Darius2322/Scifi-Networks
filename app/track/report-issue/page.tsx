@@ -10,7 +10,7 @@ export default async function ReportIssuePage() {
   return (
     <TrackDashboardShell installationId={session.installation_id}>
       <div className="max-w-lg">
-        <h1 className="font-display text-2xl font-bold text-ink-950">Report an issue</h1>
+        <h1 className="text-4xl font-semibold text-ink-950">Report an issue</h1>
         <p className="mt-2 text-ink-700">
           Let us know what's happening. We'll create a ticket and keep you updated here.
         </p>

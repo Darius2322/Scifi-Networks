@@ -27,7 +27,7 @@ export default async function HotspotPage() {
             <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
               <div>
                 <p className="eyebrow">Hotspot</p>
-                <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink-950">Hotspot Internet</h1>
+                <h1 className="mt-3 text-5xl sm:text-6xl font-semibold leading-[1.02] text-ink-950">Hotspot internet</h1>
                 <p className="mt-3 text-ink-700 max-w-prose">
                   Quick, flexible Internet access with no long-term contract — ideal for short stays,
                   events, or as a backup connection.
@@ -43,7 +43,7 @@ export default async function HotspotPage() {
                 </div>
               </div>
 
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-paper-200">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-paper-200 bg-paper-200">
                 <Image
                   src="https://images.unsplash.com/photo-1591370874773-6702e8f12fd8?q=80&w=1000&auto=format&fit=crop"
                   alt="Person using a mobile hotspot connection outdoors"

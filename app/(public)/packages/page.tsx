@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { getActivePackages } from '@/lib/data/public';
+import { PageHero } from '@/components/marketing/page-hero';
+import { PackageIcon } from '@/components/marketing/icons';
 
 export const metadata: Metadata = {
   title: 'Internet Packages',
@@ -28,16 +30,12 @@ export default async function PackagesPage() {
     <>
       <SiteHeader />
       <main>
-        <div className="page-banner">
-          <div className="container-page section-py">
-            <p className="eyebrow">Packages</p>
-            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-ink-950">Internet Packages</h1>
-            <p className="mt-3 text-ink-700 max-w-prose">
-              Pricing and availability are managed by our team and may vary by location. Choose a package below
-              to start your installation request.
-            </p>
-          </div>
-        </div>
+        <PageHero
+          eyebrow="Packages"
+          title="Internet packages"
+          intro="Pricing and availability are managed by our team and may vary by location. Choose a package to start your installation request."
+          Icon={PackageIcon}
+        />
 
         <div className="container-page py-14 sm:py-20">
           {packages.length === 0 ? (
@@ -62,9 +60,9 @@ export default async function PackagesPage() {
                       {recommended && (
                         <span className="badge bg-signal-500/10 text-signal-600 self-start mb-3">Most Popular</span>
                       )}
-                      <p className="font-display text-lg font-semibold text-ink-950">{pkg.name}</p>
+                      <p className="font-display text-2xl font-semibold text-ink-950">{pkg.name}</p>
                       <p className="mt-1 text-sm text-ink-700">{pkg.speed_mbps} Mbps</p>
-                      <p className="mt-5 font-display text-3xl font-bold text-ink-950">
+                      <p className="mt-5 font-display text-4xl font-semibold text-ink-950">
                         KES {Number(pkg.price_kes).toLocaleString()}
                         <span className="text-sm font-medium text-ink-700"> / {pkg.duration_days} days</span>
                       </p>

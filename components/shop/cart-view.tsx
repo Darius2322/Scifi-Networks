@@ -9,11 +9,8 @@ export function CartView() {
 
   return (
     <>
-      <p className="eyebrow">Cart</p>
-      <h1 className="mt-2 font-display text-3xl font-bold text-ink-950">Your Cart</h1>
-
       {items.length === 0 ? (
-        <div className="mt-8 card p-10 text-center">
+        <div className="card p-10 text-center">
           <p className="text-ink-700">Your cart is empty.</p>
           <Link href="/shop" className="btn-secondary mt-5 inline-flex">
             Browse the shop
@@ -21,7 +18,7 @@ export function CartView() {
         </div>
       ) : (
         <>
-          <div className="mt-8 card divide-y divide-paper-200">
+          <div className="card divide-y divide-paper-200">
             {items.map((item) => (
               <div key={item.product_id} className="flex items-center gap-4 p-4">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-paper-50">
@@ -37,20 +34,20 @@ export function CartView() {
                   <button
                     type="button"
                     onClick={() => setQuantity(item.product_id, item.quantity - 1)}
-                    className="h-8 w-8 rounded-lg border border-paper-200 text-ink-950 hover:border-ink-950/30"
+                    className="h-9 w-9 rounded-full border border-paper-200 text-ink-950 transition-colors hover:border-signal-400"
                     aria-label={`Decrease quantity of ${item.name}`}
                   >
-                    −
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mx-auto"><path d="M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
                   </button>
                   <span className="w-6 text-center text-sm">{item.quantity}</span>
                   <button
                     type="button"
                     onClick={() => setQuantity(item.product_id, item.quantity + 1)}
                     disabled={item.quantity >= item.stock_qty}
-                    className="h-8 w-8 rounded-lg border border-paper-200 text-ink-950 hover:border-ink-950/30 disabled:opacity-40"
+                    className="h-9 w-9 rounded-full border border-paper-200 text-ink-950 transition-colors hover:border-signal-400 disabled:opacity-40"
                     aria-label={`Increase quantity of ${item.name}`}
                   >
-                    +
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mx-auto"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
                   </button>
                 </div>
                 <button
@@ -69,7 +66,7 @@ export function CartView() {
 
           <div className="mt-6 flex items-center justify-between">
             <p className="text-ink-700">Subtotal</p>
-            <p className="font-display text-2xl font-bold text-ink-950">KES {subtotal.toLocaleString()}</p>
+            <p className="font-display text-3xl font-semibold text-ink-950">KES {subtotal.toLocaleString()}</p>
           </div>
 
           <Link href="/shop/checkout" className="btn-primary mt-6 w-full">

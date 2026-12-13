@@ -19,7 +19,7 @@ export default async function StaffTasksPage() {
 
   return (
     <StaffShell fullName={session.full_name} role={session.role}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">My Tasks</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">My Tasks</h1>
       <div className="mt-6">
         <StaffTaskList initialTasks={tasks ?? []} />
       </div>

@@ -11,7 +11,7 @@ export default async function AgentReportIssuePage() {
   return (
     <AgentShell fullName={session.full_name}>
       <div className="max-w-lg">
-        <h1 className="font-display text-2xl font-semibold text-ink-950">Report an issue</h1>
+        <h1 className="text-4xl font-semibold text-ink-950">Report an issue</h1>
         <p className="mt-2 text-ink-800/80">
           Thanks for keeping an eye on the network. Let us know what you're seeing.
         </p>

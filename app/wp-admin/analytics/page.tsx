@@ -45,7 +45,7 @@ export default async function AdminAnalyticsPage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Analytics</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Analytics</h1>
       <p className="mt-2 text-sm text-ink-800/70">What customers are asking for, and what's actually being used.</p>
 
       <div className="mt-8 grid lg:grid-cols-3 gap-5">

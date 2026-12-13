@@ -14,7 +14,7 @@ export default async function StaffDashboardPage() {
 
   return (
     <StaffShell fullName={session.full_name} role={session.role}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Dashboard</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Dashboard</h1>
 
       {outages.length > 0 && (
         <div className="mt-5 border border-status-warn/40 bg-status-warn/5 p-4">

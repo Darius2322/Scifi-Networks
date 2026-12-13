@@ -65,7 +65,7 @@ export default async function AgentDashboardPage() {
               <p className="mt-3 text-sm text-ink-800/60">No vouchers issued yet.</p>
             ) : (
               <table className="mt-4 w-full text-sm">
-                <thead className="border-b border-paper-200 text-left text-ink-800/50">
+                <thead className="border-b border-paper-200 bg-paper-100/80 text-left text-[11px] uppercase tracking-[0.12em] text-ink-700">
                   <tr>
                     <th className="pb-2 font-medium">Code</th>
                     <th className="pb-2 font-medium">Status</th>

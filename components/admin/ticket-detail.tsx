@@ -69,7 +69,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
     <div>
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink-950">{ticket.subject}</h1>
+          <h1 className="text-4xl font-semibold text-ink-950">{ticket.subject}</h1>
           <p className="mt-1 text-sm text-ink-800/70">
             {ticket.ticket_number} · {site?.name ?? '—'} · {customer?.full_name ?? 'No customer on file'}
           </p>

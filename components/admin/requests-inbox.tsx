@@ -34,7 +34,7 @@ export function RequestsInbox({ initialInstallations, initialTickets }: { initia
         <h2 className="font-medium text-ink-950">New installation requests</h2>
         <div className="mt-3 rounded-xl border border-paper-200">
           <table className="w-full text-sm">
-            <thead className="border-b border-paper-200 text-left text-ink-800/60">
+            <thead className="border-b border-paper-200 bg-paper-100/80 text-left text-[11px] uppercase tracking-[0.12em] text-ink-700">
               <tr>
                 <th className="p-3 font-medium">Customer</th>
                 <th className="p-3 font-medium">Contact</th>
@@ -94,7 +94,7 @@ export function RequestsInbox({ initialInstallations, initialTickets }: { initia
         <h2 className="font-medium text-ink-950">Open tickets</h2>
         <div className="mt-3 rounded-xl border border-paper-200">
           <table className="w-full text-sm">
-            <thead className="border-b border-paper-200 text-left text-ink-800/60">
+            <thead className="border-b border-paper-200 bg-paper-100/80 text-left text-[11px] uppercase tracking-[0.12em] text-ink-700">
               <tr>
                 <th className="p-3 font-medium">Subject</th>
                 <th className="p-3 font-medium">Contact</th>

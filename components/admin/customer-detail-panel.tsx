@@ -54,7 +54,7 @@ export function CustomerDetailPanel({ customer, installations, tickets, payments
     <div>
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div>
-          <h1 className="font-display text-2xl font-semibold text-ink-950">{customer.full_name}</h1>
+          <h1 className="text-4xl font-semibold text-ink-950">{customer.full_name}</h1>
           <p className="mt-1 text-sm text-ink-800/70">
             {customer.phone} {customer.email && `· ${customer.email}`} · {site?.name ?? 'No site'}
           </p>

@@ -20,7 +20,7 @@ export default async function StaffCustomersPage() {
 
   return (
     <StaffShell fullName={session.full_name} role={session.role}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Customers</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Customers</h1>
       <div className="mt-6">
         <StaffCustomerSearch initialCustomers={customers ?? []} />
       </div>

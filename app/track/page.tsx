@@ -19,7 +19,7 @@ export default async function TrackEntryPage() {
       <SiteHeader />
       <main className="container-page section-py max-w-md">
         <p className="eyebrow">Track Request</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-ink-950">Track your connection</h1>
+        <h1 className="mt-2 text-4xl font-semibold text-ink-950">Track your connection</h1>
         <p className="mt-2 text-ink-700">
           Enter your ticket number along with the phone number or email you registered.
         </p>

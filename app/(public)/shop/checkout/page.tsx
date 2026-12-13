@@ -3,6 +3,8 @@ import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { getActiveSites } from '@/lib/data/public';
 import { CheckoutForm } from '@/components/shop/checkout-form';
+import { PageHero } from '@/components/marketing/page-hero';
+import { CartIcon } from '@/components/marketing/icons';
 
 export const metadata: Metadata = {
   title: 'Checkout',
@@ -14,14 +16,9 @@ export default async function ShopCheckoutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="container-page section-py max-w-xl">
-        <p className="eyebrow">Checkout</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-ink-950">Checkout</h1>
-        <p className="mt-2 text-ink-700">
-          You'll get an M-Pesa prompt on your phone to complete payment.
-        </p>
-
-        <div className="mt-8">
+      <main>
+        <PageHero eyebrow="Checkout" title="Checkout" intro="You will get an M-Pesa prompt on your phone to complete payment." Icon={CartIcon} />
+        <div className="container-page section-py max-w-xl">
           <CheckoutForm sites={sites} />
         </div>
       </main>

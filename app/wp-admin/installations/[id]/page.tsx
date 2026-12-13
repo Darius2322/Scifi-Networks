@@ -38,7 +38,7 @@ export default async function AdminInstallationDetailPage({ params }: { params: 
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">{installation.ticket_number}</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">{installation.ticket_number}</h1>
       <p className="mt-1 text-sm text-ink-800/70 capitalize">Status: {installation.status.replace('_', ' ')}</p>
 
       <div className="mt-8 grid lg:grid-cols-[1fr_320px] gap-8">

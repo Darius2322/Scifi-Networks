@@ -26,7 +26,7 @@ export default async function AdminRequestsPage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Requests</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Requests</h1>
       <p className="mt-2 text-sm text-ink-800/70">
         Everything needing attention right now — new installation requests and open tickets, in one place. Update status directly from here.
       </p>

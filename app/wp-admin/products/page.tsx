@@ -18,7 +18,7 @@ export default async function AdminProductsPage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Shop Products</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Shop Products</h1>
       <div className="mt-6">
         <ProductManager initialProducts={products ?? []} />
       </div>

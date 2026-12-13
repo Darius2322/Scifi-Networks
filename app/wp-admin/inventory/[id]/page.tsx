@@ -31,7 +31,7 @@ export default async function AdminInventoryItemPage({ params }: { params: { id:
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">{item.name}</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">{item.name}</h1>
       <p className="mt-1 text-sm text-ink-800/70 font-mono">{item.sku}</p>
       <p className="mt-1 text-xs text-ink-800/50">
         {site?.name ?? '—'} · {item.category} · Added {new Date(item.created_at).toLocaleDateString('en-KE', { dateStyle: 'medium' })}
@@ -61,7 +61,7 @@ export default async function AdminInventoryItemPage({ params }: { params: { id:
           <h2 className="text-sm font-medium text-ink-950">Full movement history</h2>
         </div>
         <table className="w-full text-sm">
-          <thead className="border-b border-paper-200 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 bg-paper-100/80 text-left text-[11px] uppercase tracking-[0.12em] text-ink-700">
             <tr>
               <th className="p-3 font-medium">Action</th>
               <th className="p-3 font-medium">Quantity</th>

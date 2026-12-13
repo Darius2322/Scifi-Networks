@@ -21,7 +21,7 @@ export default async function StaffCustomerDetailPage({ params }: { params: { id
 
   return (
     <StaffShell fullName={session.full_name} role={session.role}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">{customer.full_name}</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">{customer.full_name}</h1>
       <p className="mt-1 text-sm text-ink-800/70">
         {customer.phone} {customer.email && `· ${customer.email}`} · {customer.estate_area}
       </p>

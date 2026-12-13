@@ -26,7 +26,7 @@ export function PackageManager({ initialPackages, sites }: { initialPackages: Pa
     <div className="grid lg:grid-cols-[1fr_360px] gap-8">
       <div className="rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-paper-200 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 bg-paper-100/80 text-left text-[11px] uppercase tracking-[0.12em] text-ink-700">
             <tr>
               <th className="p-3 font-medium">Package</th>
               <th className="p-3 font-medium">Speed</th>

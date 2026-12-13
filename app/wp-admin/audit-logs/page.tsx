@@ -24,13 +24,13 @@ export default async function AdminAuditLogsPage() {
   return (
     <AdminShell fullName={session.full_name}>
       <div className="flex items-baseline justify-between">
-        <h1 className="font-display text-2xl font-semibold text-ink-950">Audit Logs</h1>
+        <h1 className="text-4xl font-semibold text-ink-950">Audit Logs</h1>
         <p className="text-xs text-ink-800/50">Read-only · entries cannot be edited or deleted</p>
       </div>
 
       <div className="mt-6 rounded-xl border border-paper-200">
         <table className="w-full text-sm">
-          <thead className="border-b border-paper-200 text-left text-ink-800/60">
+          <thead className="border-b border-paper-200 bg-paper-100/80 text-left text-[11px] uppercase tracking-[0.12em] text-ink-700">
             <tr>
               <th className="p-3 font-medium">When</th>
               <th className="p-3 font-medium">Actor</th>

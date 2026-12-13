@@ -22,7 +22,7 @@ export default async function AdminPackagesPage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Packages</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Packages</h1>
       <div className="mt-6">
         <PackageManager initialPackages={packages ?? []} sites={sites ?? []} />
       </div>

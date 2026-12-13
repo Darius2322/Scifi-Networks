@@ -21,7 +21,7 @@ export default async function AdminStaffPage() {
 
   return (
     <AdminShell fullName={session.full_name}>
-      <h1 className="font-display text-2xl font-semibold text-ink-950">Staff</h1>
+      <h1 className="text-4xl font-semibold text-ink-950">Staff</h1>
       {staffError && (
         <p className="mt-4 border border-status-bad/30 bg-status-bad/5 p-3 text-sm text-status-bad">
           Could not load staff: {staffError.message}
