@@ -37,10 +37,16 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', images: ['/brand/og-image.png'] },
   manifest: '/manifest.json',
+  applicationName: 'SciFi Networks',
+  appleWebApp: { capable: true, title: 'SciFi', statusBarStyle: 'black-translucent' },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
   themeColor: '#08161F',
+  viewportFit: 'cover',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

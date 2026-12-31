@@ -573,8 +573,8 @@
   to { transform: scale(1.07) translate3d(0.5%, -0.6%, 0); }
 }
 @keyframes night-breathe {
-  0%, 100% { filter: brightness(1) saturate(1); }
-  50% { filter: brightness(1.07) saturate(1.06); }
+  0%, 100% { filter: brightness(1) saturate(1.28) contrast(1.04); }
+  50% { filter: brightness(1.07) saturate(1.36) contrast(1.04); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-photo img { animation: none !important; }
@@ -589,3 +589,46 @@
 table thead th { font-weight: 600; }
 table tbody tr { transition: background-color 0.15s ease; }
 table tbody tr:hover { background-color: rgb(var(--color-paper-100) / 0.7); }
+
+/* ===== APP FEEL (phones) ===== */
+html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+.page-enter { animation: page-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (hover: none) {
+  .btn:active, .card-hover:active { transform: scale(0.975); }
+  .btn, .card-hover { transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease; }
+}
+@media (max-width: 639px) {
+  .app-tabbar { -webkit-user-select: none; user-select: none; }
+  main { min-height: 70vh; }
+}
+@media (prefers-reduced-motion: reduce) { .page-enter { animation: none; } }
+
+/* ===== HERO COLOUR ===== */
+/* Warm twilight glow along the horizon and richer colour, layered over the
+   render. Night: indigo sky with an amber afterglow. Day: deeper blue sky. */
+.hero-photo { --horizon: 31%; --moon-x: 83%; --moon-y: 19%; }
+@media (max-width: 640px) { .hero-photo { --horizon: 41%; --moon-x: 76%; --moon-y: 18%; } }
+.hero-photo img { filter: saturate(1.28) contrast(1.04); }
+.hero-tint { position: absolute; inset: 0; pointer-events: none; }
+.hero-tint-night {
+  background:
+    radial-gradient(ellipse 90% 20% at 50% var(--horizon), rgba(255, 150, 70, 0.5), transparent 72%),
+    linear-gradient(to bottom, rgba(110, 70, 210, 0.5) 0%, rgba(70, 90, 220, 0.18) calc(var(--horizon) - 6%), transparent var(--horizon));
+  mix-blend-mode: soft-light;
+  /* keep the moon itself pale and natural */
+  -webkit-mask-image: radial-gradient(circle 130px at var(--moon-x) var(--moon-y), transparent 0 45%, #000 100%);
+  mask-image: radial-gradient(circle 130px at var(--moon-x) var(--moon-y), transparent 0 45%, #000 100%);
+}
+.hero-tint-night-warm {
+  background: radial-gradient(ellipse 60% 14% at 50% var(--horizon), rgba(255, 170, 90, 0.28), transparent 70%);
+  mix-blend-mode: screen;
+}
+.hero-tint-day {
+  background:
+    linear-gradient(to bottom, rgba(30, 120, 255, 0.5) 0%, rgba(80, 170, 255, 0.2) var(--horizon), transparent calc(var(--horizon) + 10%)),
+    radial-gradient(ellipse 50% 30% at 84% 14%, rgba(255, 200, 90, 0.4), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+.hero-night .hero-tint, .hero-day .hero-tint { z-index: 1; }

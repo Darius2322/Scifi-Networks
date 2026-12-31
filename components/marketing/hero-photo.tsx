@@ -14,11 +14,14 @@ export function HeroPhoto() {
         <source media="(max-width: 640px)" srcSet="/images/hero-night-mobile.jpg" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/hero-night.jpg" alt="" width={2000} height={1250} decoding="async" />
+        <span className="hero-tint hero-tint-night" />
+        <span className="hero-tint hero-tint-night-warm" />
       </picture>
       <picture className="hero-day">
         <source media="(max-width: 640px)" srcSet="/images/hero-day-mobile.jpg" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/hero-day.jpg" alt="" width={2000} height={1250} decoding="async" />
+        <span className="hero-tint hero-tint-day" />
       </picture>
       <div className="hero-photo-veil" />
     </div>

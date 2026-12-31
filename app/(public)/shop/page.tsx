@@ -41,8 +41,24 @@ export default async function ShopPage() {
             </div>
           ) : (
             <div className="space-y-14">
+              {Object.keys(byCategory).length > 1 && (
+                <nav
+                  aria-label="Shop categories"
+                  className="sticky top-[68px] sm:top-[76px] z-30 -mx-5 flex gap-2 overflow-x-auto border-b border-paper-200/60 bg-paper-50/85 px-5 py-3 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border"
+                >
+                  {Object.keys(byCategory).map((c) => (
+                    <a
+                      key={c}
+                      href={`#cat-${c.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                      className="shrink-0 rounded-full border border-paper-200 bg-paper-100/60 px-4 py-1.5 text-[13px] font-medium capitalize text-ink-800 transition-colors hover:border-signal-400 hover:text-ink-950"
+                    >
+                      {c}
+                    </a>
+                  ))}
+                </nav>
+              )}
               {Object.entries(byCategory).map(([category, items]) => (
-                <div key={category}>
+                <div key={category} id={`cat-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="scroll-mt-40">
                   <h2 className="text-3xl font-semibold text-ink-950 capitalize">{category}</h2>
                   <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     {items.map((product, i) => (

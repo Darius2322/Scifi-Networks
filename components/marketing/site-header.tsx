@@ -71,6 +71,12 @@ export function SiteHeader() {
   );
 }
 
+const STAFF_LINKS = [
+  { href: '/wp-admin/login', label: 'Admin sign in' },
+  { href: '/staff/login', label: 'Staff sign in' },
+  { href: '/track/agent', label: 'Agent sign in' },
+];
+
 function SupportMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -213,6 +219,18 @@ function MobileNav() {
 
               <p className="mt-5 mb-1 text-xs font-semibold uppercase tracking-wider text-ink-700">Support</p>
               {SUPPORT_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="py-3 text-[15px] text-ink-800 border-b border-paper-200"
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              <p className="mt-5 mb-1 text-xs font-semibold uppercase tracking-wider text-ink-700">Staff and admin</p>
+              {STAFF_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

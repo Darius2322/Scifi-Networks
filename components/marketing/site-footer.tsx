@@ -128,6 +128,12 @@ export async function SiteFooter() {
             <Link href="/terms" className="hover:text-white transition-colors">
               Terms
             </Link>
+            <Link href="/wp-admin/login" className="hover:text-white transition-colors">
+              Admin
+            </Link>
+            <Link href="/staff/login" className="hover:text-white transition-colors">
+              Staff
+            </Link>
             <ShareButton className="!text-white/60 hover:!text-white" />
           </div>
         </div>
