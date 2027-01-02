@@ -48,9 +48,9 @@ function ContactSection({ initial }: { initial: Contact }) {
   return (
     <form onSubmit={handleSubmit} className="rounded-xl border border-paper-200 p-5 space-y-3">
       <h2 className="font-medium text-ink-950">Contact information</h2>
-      <input name="phone" defaultValue={initial.phone} placeholder="Phone (e.g. +254700000000)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="email" defaultValue={initial.email} placeholder="Support email" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="whatsapp" defaultValue={initial.whatsapp} placeholder="WhatsApp number" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="phone" defaultValue={initial.phone} placeholder="Phone (e.g. +254700000000)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="email" defaultValue={initial.email} placeholder="Support email" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="whatsapp" defaultValue={initial.whatsapp} placeholder="WhatsApp number" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       <SaveButton saving={saving} saved={saved} />
     </form>
   );
@@ -68,10 +68,10 @@ function SocialSection({ initial }: { initial: Social }) {
   return (
     <form onSubmit={handleSubmit} className="rounded-xl border border-paper-200 p-5 space-y-3">
       <h2 className="font-medium text-ink-950">Social media</h2>
-      <input name="facebook" defaultValue={initial.facebook} placeholder="Facebook URL" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="twitter" defaultValue={initial.twitter} placeholder="X / Twitter URL" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="instagram" defaultValue={initial.instagram} placeholder="Instagram URL" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="tiktok" defaultValue={initial.tiktok} placeholder="TikTok URL" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="facebook" defaultValue={initial.facebook} placeholder="Facebook URL" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="twitter" defaultValue={initial.twitter} placeholder="X / Twitter URL" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="instagram" defaultValue={initial.instagram} placeholder="Instagram URL" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="tiktok" defaultValue={initial.tiktok} placeholder="TikTok URL" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       <SaveButton saving={saving} saved={saved} />
     </form>
   );
@@ -93,7 +93,7 @@ function TextSection({ settingKey, title, initial }: { settingKey: string; title
         name="content"
         defaultValue={initial}
         rows={10}
-        className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm font-mono"
+        className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm font-mono"
         placeholder="Plain text or simple paragraphs, one per line…"
       />
       <SaveButton saving={saving} saved={saved} />

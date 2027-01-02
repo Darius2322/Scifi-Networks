@@ -79,7 +79,7 @@ export function GlobalSearch() {
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
           placeholder="Search…  (⌘K)"
-          className="w-full border border-ink-950/15 bg-paper-50 px-3 py-1.5 text-sm focus:border-signal-500"
+          className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-1.5 text-sm focus:border-signal-500"
         />
         {open && results.length > 0 && (
           <div className="absolute left-0 right-0 mt-1 max-h-80 overflow-y-auto rounded-xl border border-paper-200 bg-paper-100 shadow-lg z-20">

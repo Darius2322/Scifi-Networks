@@ -36,7 +36,7 @@ export function InstallationManager({ initialInstallations, technicians }: { ini
   return (
     <div>
       <div className="mb-5">
-        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
           <option value="">All statuses</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>
@@ -82,7 +82,7 @@ export function InstallationManager({ initialInstallations, technicians }: { ini
                     <select
                       defaultValue={inst.status}
                       onChange={(e) => patch(inst.id, { status: e.target.value })}
-                      className="border border-ink-950/15 bg-paper-50 px-2 py-1 text-xs"
+                      className="rounded-xl border border-paper-200 bg-paper-50 px-2 py-1 text-xs"
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s}>
@@ -95,7 +95,7 @@ export function InstallationManager({ initialInstallations, technicians }: { ini
                     <select
                       defaultValue={inst.assigned_technician_id ?? ''}
                       onChange={(e) => patch(inst.id, { assigned_technician_id: e.target.value || null })}
-                      className="border border-ink-950/15 bg-paper-50 px-2 py-1 text-xs"
+                      className="rounded-xl border border-paper-200 bg-paper-50 px-2 py-1 text-xs"
                     >
                       <option value="">Unassigned</option>
                       {technicians.map((t) => (

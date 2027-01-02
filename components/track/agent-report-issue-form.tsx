@@ -77,7 +77,7 @@ export function AgentReportIssueForm() {
           id="issue_option"
           name="issue_option"
           required
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
         >
           {ISSUE_TYPES.map((opt) => (
             <option key={opt.label} value={`${opt.value}|${opt.label}`}>
@@ -95,7 +95,7 @@ export function AgentReportIssueForm() {
           id="description"
           name="description"
           rows={4}
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
         />
       </div>
 
@@ -106,7 +106,7 @@ export function AgentReportIssueForm() {
         <input
           id="location_text"
           name="location_text"
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
         />
       </div>
 

@@ -29,7 +29,7 @@ export function PasswordField({
           type={visible ? 'text' : 'password'}
           required={required}
           autoComplete={autoComplete}
-          className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2.5 pr-11 text-sm focus:border-signal-500"
+          className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2.5 pr-11 text-sm focus:border-signal-500"
         />
         <button
           type="button"

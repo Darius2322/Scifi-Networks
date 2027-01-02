@@ -95,7 +95,7 @@ export function SecuritySettings({ existingFactorId }: { existingFactorId: strin
             pattern="[0-9]{6}"
             maxLength={6}
             placeholder="Enter the 6-digit code to confirm"
-            className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
           />
           <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
             {submitting ? 'Confirming…' : 'Confirm and enable'}

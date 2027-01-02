@@ -49,7 +49,7 @@ export function AdminTicketList({ initialTickets, sites }: { initialTickets: Tic
         <select
           value={filters.site_id}
           onChange={(e) => applyFilters({ ...filters, site_id: e.target.value })}
-          className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+          className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
         >
           <option value="">All sites</option>
           {sites.map((s) => (
@@ -61,7 +61,7 @@ export function AdminTicketList({ initialTickets, sites }: { initialTickets: Tic
         <select
           value={filters.status}
           onChange={(e) => applyFilters({ ...filters, status: e.target.value })}
-          className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+          className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
         >
           <option value="">All statuses</option>
           {['submitted', 'pending_review', 'approved', 'assigned', 'scheduled', 'in_progress', 'waiting_customer', 'resolved', 'completed', 'cancelled', 'rejected'].map(
@@ -75,7 +75,7 @@ export function AdminTicketList({ initialTickets, sites }: { initialTickets: Tic
         <select
           value={filters.priority}
           onChange={(e) => applyFilters({ ...filters, priority: e.target.value })}
-          className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+          className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
         >
           <option value="">All priorities</option>
           {['low', 'normal', 'high', 'critical'].map((p) => (

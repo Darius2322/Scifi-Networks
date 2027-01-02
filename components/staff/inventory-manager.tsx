@@ -196,7 +196,7 @@ function ItemDetail({ item, canManageStock, onChanged }: { item: Item; canManage
           <select
             name="action"
             required
-            className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+            className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
           >
             {ACTIONS.map((a) => (
               <option key={a.value} value={a.value}>
@@ -211,18 +211,18 @@ function ItemDetail({ item, canManageStock, onChanged }: { item: Item; canManage
             min="0.01"
             required
             placeholder={`Quantity (${item.unit})`}
-            className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+            className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
           />
           <input
             name="reason"
             placeholder="Reason (e.g. installation SCIFI-INS-...)"
-            className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+            className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
           />
           <textarea
             name="notes"
             rows={2}
             placeholder="Notes (optional)"
-            className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+            className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
           />
           <button
             type="submit"
@@ -289,13 +289,13 @@ function AddItemForm({ onCreated }: { onCreated: () => void }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       {error && <p className="text-xs text-status-bad">{error}</p>}
-      <input name="name" required placeholder="Item name" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-      <input name="sku" required placeholder="SKU / item code" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-      <input name="category" required placeholder="Category (e.g. Cables)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+      <input name="name" required placeholder="Item name" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+      <input name="sku" required placeholder="SKU / item code" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+      <input name="category" required placeholder="Category (e.g. Cables)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
       <div className="grid grid-cols-3 gap-2">
-        <input name="unit" defaultValue="pcs" placeholder="Unit" className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-        <input name="current_stock" type="number" placeholder="Starting qty" className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-        <input name="minimum_stock" type="number" placeholder="Min level" className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+        <input name="unit" defaultValue="pcs" placeholder="Unit" className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+        <input name="current_stock" type="number" placeholder="Starting qty" className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+        <input name="minimum_stock" type="number" placeholder="Min level" className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
       </div>
       <button
         type="submit"

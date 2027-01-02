@@ -45,16 +45,16 @@ export default async function AdminSiteDetailPage({ params }: { params: { id: st
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href={`/wp-admin/customers?site=${site.id}`} className="border border-ink-950/15 px-3 py-2 text-xs font-medium text-ink-950">
+          <Link href={`/wp-admin/customers?site=${site.id}`} className="rounded-xl border border-paper-200 px-3 py-2 text-xs font-medium text-ink-950">
             View customers
           </Link>
-          <Link href={`/wp-admin/tickets?site_id=${site.id}`} className="border border-ink-950/15 px-3 py-2 text-xs font-medium text-ink-950">
+          <Link href={`/wp-admin/tickets?site_id=${site.id}`} className="rounded-xl border border-paper-200 px-3 py-2 text-xs font-medium text-ink-950">
             View tickets
           </Link>
-          <Link href={`/wp-admin/inventory`} className="border border-ink-950/15 px-3 py-2 text-xs font-medium text-ink-950">
+          <Link href={`/wp-admin/inventory`} className="rounded-xl border border-paper-200 px-3 py-2 text-xs font-medium text-ink-950">
             View inventory
           </Link>
-          <Link href={`/wp-admin/installations`} className="border border-ink-950/15 px-3 py-2 text-xs font-medium text-ink-950">
+          <Link href={`/wp-admin/installations`} className="rounded-xl border border-paper-200 px-3 py-2 text-xs font-medium text-ink-950">
             View installations
           </Link>
           <Link href={`/wp-admin/staff`} className="rounded-xl bg-signal-500 text-white px-3 py-2 text-xs font-medium">

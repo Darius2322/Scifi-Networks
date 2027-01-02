@@ -138,9 +138,9 @@ function CreateNoticeForm({ sites, onCreated }: { sites: Site[]; onCreated: () =
   return (
     <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       {error && <p className="text-xs text-status-bad">{error}</p>}
-      <input name="title" required placeholder="e.g. Maintenance in Kemera Stage" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <textarea name="description" rows={3} placeholder="Description" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <select name="site_id" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <input name="title" required placeholder="e.g. Maintenance in Kemera Stage" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <textarea name="description" rows={3} placeholder="Description" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <select name="site_id" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="">All sites</option>
         {sites.map((s) => (
           <option key={s.id} value={s.id}>
@@ -148,15 +148,15 @@ function CreateNoticeForm({ sites, onCreated }: { sites: Site[]; onCreated: () =
           </option>
         ))}
       </select>
-      <input name="affected_service" placeholder="Affected service (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <select name="priority" defaultValue="normal" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <input name="affected_service" placeholder="Affected service (optional)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <select name="priority" defaultValue="normal" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="low">Low priority</option>
         <option value="normal">Normal priority</option>
         <option value="high">High priority</option>
       </select>
       <div className="grid grid-cols-2 gap-2">
-        <input name="starts_at" type="datetime-local" required className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-        <input name="ends_at" type="datetime-local" className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+        <input name="starts_at" type="datetime-local" required className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+        <input name="ends_at" type="datetime-local" className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       </div>
       <label className="flex items-center gap-2 text-sm text-ink-950">
         <input type="checkbox" name="is_published" className="h-4 w-4" />

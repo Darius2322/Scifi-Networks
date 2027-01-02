@@ -106,7 +106,7 @@ function RecordPaymentForm({ customers, onRecorded }: { customers: Customer[]; o
   return (
     <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       {error && <p className="text-xs text-status-bad">{error}</p>}
-      <select name="customer_id" required className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <select name="customer_id" required className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="">Select a customer</option>
         {customers.map((c) => (
           <option key={c.id} value={c.id}>
@@ -114,14 +114,14 @@ function RecordPaymentForm({ customers, onRecorded }: { customers: Customer[]; o
           </option>
         ))}
       </select>
-      <input name="amount_kes" type="number" required placeholder="Amount (KES)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <select name="method" defaultValue="mpesa" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <input name="amount_kes" type="number" required placeholder="Amount (KES)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <select name="method" defaultValue="mpesa" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="mpesa">M-Pesa</option>
         <option value="cash">Cash</option>
         <option value="bank_transfer">Bank Transfer</option>
         <option value="other">Other</option>
       </select>
-      <input name="reference" placeholder="Reference (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="reference" placeholder="Reference (optional)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
         {submitting ? 'Recording…' : 'Record payment'}
       </button>

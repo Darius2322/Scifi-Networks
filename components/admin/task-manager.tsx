@@ -116,7 +116,7 @@ function AssignTaskForm({ staff, sites, onCreated }: { staff: Staff[]; sites: Si
   return (
     <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       {error && <p className="text-xs text-status-bad">{error}</p>}
-      <select name="assigned_to" required className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <select name="assigned_to" required className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="">Assign to…</option>
         {staff.map((s) => (
           <option key={s.id} value={s.id}>
@@ -124,7 +124,7 @@ function AssignTaskForm({ staff, sites, onCreated }: { staff: Staff[]; sites: Si
           </option>
         ))}
       </select>
-      <select name="site_id" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <select name="site_id" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="">Any site</option>
         {sites.map((s) => (
           <option key={s.id} value={s.id}>
@@ -132,8 +132,8 @@ function AssignTaskForm({ staff, sites, onCreated }: { staff: Staff[]; sites: Si
           </option>
         ))}
       </select>
-      <input name="title" required placeholder="Task title" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <textarea name="description" rows={3} placeholder="Description (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="title" required placeholder="Task title" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <textarea name="description" rows={3} placeholder="Description (optional)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
         {submitting ? 'Assigning…' : 'Assign task'}
       </button>

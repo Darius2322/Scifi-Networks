@@ -60,7 +60,7 @@ export function CustomerNotesPanel({ customerId }: { customerId: string }) {
           rows={2}
           required
           placeholder="Add a note visible to staff at this site…"
-          className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+          className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
         />
         <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-3 py-1.5 text-xs font-medium disabled:opacity-60">
           {submitting ? 'Adding…' : 'Add note'}

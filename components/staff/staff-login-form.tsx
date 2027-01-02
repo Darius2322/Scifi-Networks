@@ -63,7 +63,7 @@ export function StaffLoginForm() {
           name="identifier"
           required
           autoComplete="username"
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
         />
       </div>
 

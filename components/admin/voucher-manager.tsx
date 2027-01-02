@@ -198,7 +198,7 @@ function BatchVoucherForm({ agents, onIssued }: { agents: Agent[]; onIssued: () 
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {error && <p className="border border-status-bad/30 bg-status-bad/5 p-2.5 text-xs text-status-bad">{error}</p>}
       {success && <p className="border border-status-good/30 bg-status-good/5 p-2.5 text-xs text-status-good">{success}</p>}
-      <select name="agent_id" required className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <select name="agent_id" required className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="">Select an agent</option>
         {agents.map((a) => {
           const name = Array.isArray(a.customers) ? a.customers[0]?.full_name : a.customers?.full_name;
@@ -209,9 +209,9 @@ function BatchVoucherForm({ agents, onIssued }: { agents: Agent[]; onIssued: () 
           );
         })}
       </select>
-      <input name="quantity" type="number" min="1" max="200" required placeholder="How many vouchers?" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="value_kes" type="number" placeholder="Value per voucher (KES, optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="expires_at" type="date" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="quantity" type="number" min="1" max="200" required placeholder="How many vouchers?" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="value_kes" type="number" placeholder="Value per voucher (KES, optional)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="expires_at" type="date" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       <button type="submit" disabled={submitting} className="rounded-xl w-full bg-signal-500 text-white px-4 py-2.5 text-sm font-medium disabled:opacity-60">
         {submitting ? 'Creating…' : 'Create batch'}
       </button>
@@ -272,7 +272,7 @@ function IssueVoucherForm({ agents, onIssued }: { agents: Agent[]; onIssued: () 
           id="agent_id"
           name="agent_id"
           required
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         >
           <option value="">Select an agent</option>
           {agents.map((a) => {
@@ -294,7 +294,7 @@ function IssueVoucherForm({ agents, onIssued }: { agents: Agent[]; onIssued: () 
           id="value_kes"
           name="value_kes"
           type="number"
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         />
       </div>
 
@@ -306,7 +306,7 @@ function IssueVoucherForm({ agents, onIssued }: { agents: Agent[]; onIssued: () 
           id="expires_at"
           name="expires_at"
           type="date"
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         />
       </div>
 

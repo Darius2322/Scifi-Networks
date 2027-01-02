@@ -84,7 +84,7 @@ export function EquipmentManager({ initialEquipment, sites }: { initialEquipment
                         });
                         router.refresh();
                       }}
-                      className={`border border-ink-950/15 bg-paper-50 px-2 py-1 text-xs ${STATUS_STYLE[eq.status] ?? ''}`}
+                      className={`rounded-xl border border-paper-200 bg-paper-50 px-2 py-1 text-xs ${STATUS_STYLE[eq.status] ?? ''}`}
                     >
                       {STATUSES.map((s) => (
                         <option key={s} value={s}>
@@ -142,8 +142,8 @@ function AddEquipmentForm({ sites, onCreated }: { sites: Site[]; onCreated: () =
   return (
     <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       {error && <p className="text-xs text-status-bad">{error}</p>}
-      <input name="model" required placeholder="Model (e.g. TP-Link Archer C6)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <select name="site_id" required className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <input name="model" required placeholder="Model (e.g. TP-Link Archer C6)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <select name="site_id" required className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="">Select a site</option>
         {sites.map((s) => (
           <option key={s.id} value={s.id}>
@@ -151,8 +151,8 @@ function AddEquipmentForm({ sites, onCreated }: { sites: Site[]; onCreated: () =
           </option>
         ))}
       </select>
-      <input name="serial_number" placeholder="Serial number (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
-      <input name="mac_address" placeholder="MAC address (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="serial_number" placeholder="Serial number (optional)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="mac_address" placeholder="MAC address (optional)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
         {submitting ? 'Adding…' : 'Add equipment'}
       </button>

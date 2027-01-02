@@ -48,7 +48,7 @@ export function CustomerSearch({ initialCustomers }: { initialCustomers: Custome
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search by name, phone, or email…"
-        className="w-full max-w-md border border-ink-950/15 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
+        className="w-full max-w-md rounded-xl border border-paper-200 bg-paper-50 px-3 py-2.5 text-sm focus:border-signal-500"
       />
 
       <div className="mt-4 rounded-xl border border-paper-200">

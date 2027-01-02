@@ -60,7 +60,7 @@ export function CreateSiteForm() {
           name="name"
           required
           placeholder="e.g. Kisii Town"
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         />
       </div>
       <div>
@@ -71,7 +71,7 @@ export function CreateSiteForm() {
           id="description"
           name="description"
           rows={2}
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         />
       </div>
       <button

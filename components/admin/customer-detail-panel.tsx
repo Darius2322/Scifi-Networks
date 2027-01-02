@@ -64,7 +64,7 @@ export function CustomerDetailPanel({ customer, installations, tickets, payments
           </p>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => setEditing((v) => !v)} className="border border-ink-950/15 px-4 py-2 text-sm font-medium text-ink-950">
+          <button onClick={() => setEditing((v) => !v)} className="rounded-xl border border-paper-200 px-4 py-2 text-sm font-medium text-ink-950">
             {editing ? 'Cancel' : 'Edit'}
           </button>
           <button
@@ -84,19 +84,19 @@ export function CustomerDetailPanel({ customer, installations, tickets, payments
         <form onSubmit={handleEditSubmit} className="mt-5 rounded-xl border border-paper-200 p-5 grid sm:grid-cols-2 gap-4 max-w-xl">
           <div>
             <label className="block text-sm font-medium text-ink-950">Full name</label>
-            <input name="full_name" defaultValue={customer.full_name} className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+            <input name="full_name" defaultValue={customer.full_name} className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink-950">Phone</label>
-            <input name="phone" defaultValue={customer.phone ?? ''} className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+            <input name="phone" defaultValue={customer.phone ?? ''} className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink-950">Email</label>
-            <input name="email" defaultValue={customer.email ?? ''} className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+            <input name="email" defaultValue={customer.email ?? ''} className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
           </div>
           <div>
             <label className="block text-sm font-medium text-ink-950">Estate / area</label>
-            <input name="estate_area" defaultValue={customer.estate_area ?? ''} className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+            <input name="estate_area" defaultValue={customer.estate_area ?? ''} className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
           </div>
           <button type="submit" disabled={submitting} className="rounded-xl sm:col-span-2 bg-signal-500 text-white py-2 text-sm font-medium">
             Save changes

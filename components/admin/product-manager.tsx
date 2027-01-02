@@ -263,7 +263,7 @@ function EditProductForm({ product, onSaved, onCancel }: { product: Product; onS
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex items-center justify-center border border-ink-950/15 px-4 py-2.5 text-sm font-medium text-ink-950"
+          className="inline-flex items-center justify-center rounded-xl border border-paper-200 px-4 py-2.5 text-sm font-medium text-ink-950"
         >
           Cancel
         </button>
@@ -285,7 +285,7 @@ function TextField({ label, name, required, type = 'text', defaultValue, placeho
         required={required}
         defaultValue={defaultValue}
         placeholder={placeholder}
-        className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+        className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
       />
     </div>
   );
@@ -302,7 +302,7 @@ function TextAreaField({ label, name, defaultValue }: any) {
         name={name}
         rows={3}
         defaultValue={defaultValue}
-        className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+        className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
       />
     </div>
   );

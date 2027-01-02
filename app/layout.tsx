@@ -21,7 +21,7 @@ const barlow = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://scifinetworks.vercel.app'),
+  metadataBase: new URL('https://scifi-networks.vercel.app'),
   title: {
     default: 'SciFi Networks — Connect Beyond Limits',
     template: '%s | SciFi Networks',

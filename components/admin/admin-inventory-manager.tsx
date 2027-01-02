@@ -35,7 +35,7 @@ export function AdminInventoryManager({ initialItems, sites }: { initialItems: I
         <select
           value={filterSite}
           onChange={(e) => setFilterSite(e.target.value)}
-          className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+          className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
         >
           <option value="all">All sites</option>
           {sites.map((s) => (
@@ -173,7 +173,7 @@ function TransferForm({ item, sites, onDone, onCancel }: { item: Item; sites: Si
         Transfer "{item.name}" from {currentSiteName}
       </h3>
       {error && <p className="text-xs text-status-bad">{error}</p>}
-      <select name="destination_site_id" required className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm">
+      <select name="destination_site_id" required className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm">
         <option value="">Send to site…</option>
         {sites.filter((s) => s.name !== currentSiteName).map((s) => (
           <option key={s.id} value={s.id}>
@@ -189,14 +189,14 @@ function TransferForm({ item, sites, onDone, onCancel }: { item: Item; sites: Si
         max={item.current_stock}
         required
         placeholder={`Quantity (max ${item.current_stock} ${item.unit})`}
-        className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+        className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
       />
-      <input name="notes" placeholder="Notes (optional)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+      <input name="notes" placeholder="Notes (optional)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
       <div className="flex gap-2">
         <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
           {submitting ? 'Transferring…' : 'Confirm transfer'}
         </button>
-        <button type="button" onClick={onCancel} className="border border-ink-950/15 px-4 py-2 text-sm font-medium text-ink-950">
+        <button type="button" onClick={onCancel} className="rounded-xl border border-paper-200 px-4 py-2 text-sm font-medium text-ink-950">
           Cancel
         </button>
       </div>
@@ -237,10 +237,10 @@ function AddItemForm({ sites, onCreated }: { sites: Site[]; onCreated: () => voi
   return (
     <form onSubmit={handleSubmit} className="space-y-3" noValidate>
       {error && <p className="text-xs text-status-bad">{error}</p>}
-      <input name="name" required placeholder="Item name" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-      <input name="sku" required placeholder="SKU / item code" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-      <input name="category" required placeholder="Category (e.g. Cables)" className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-      <select name="site_id" required className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500">
+      <input name="name" required placeholder="Item name" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+      <input name="sku" required placeholder="SKU / item code" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+      <input name="category" required placeholder="Category (e.g. Cables)" className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+      <select name="site_id" required className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500">
         <option value="">Select a site</option>
         {sites.map((s) => (
           <option key={s.id} value={s.id}>
@@ -249,9 +249,9 @@ function AddItemForm({ sites, onCreated }: { sites: Site[]; onCreated: () => voi
         ))}
       </select>
       <div className="grid grid-cols-3 gap-2">
-        <input name="unit" defaultValue="pcs" placeholder="Unit" className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-        <input name="current_stock" type="number" placeholder="Starting qty" className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
-        <input name="minimum_stock" type="number" placeholder="Min level" className="border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+        <input name="unit" defaultValue="pcs" placeholder="Unit" className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+        <input name="current_stock" type="number" placeholder="Starting qty" className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
+        <input name="minimum_stock" type="number" placeholder="Min level" className="rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500" />
       </div>
       <button
         type="submit"

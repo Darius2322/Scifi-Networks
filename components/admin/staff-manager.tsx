@@ -90,7 +90,7 @@ function StaffRow({ member, sites, onChanged }: { member: StaffMember; sites: Si
           defaultValue={member.role}
           disabled={submitting}
           onChange={(e) => updateField('role', e.target.value)}
-          className="border border-ink-950/15 bg-paper-50 px-2 py-1 text-xs"
+          className="rounded-xl border border-paper-200 bg-paper-50 px-2 py-1 text-xs"
         >
           {ROLES.map((r) => (
             <option key={r} value={r}>
@@ -104,7 +104,7 @@ function StaffRow({ member, sites, onChanged }: { member: StaffMember; sites: Si
           defaultValue={member.site_id ?? ''}
           disabled={submitting}
           onChange={(e) => updateField('site_id', e.target.value)}
-          className="border border-ink-950/15 bg-paper-50 px-2 py-1 text-xs"
+          className="rounded-xl border border-paper-200 bg-paper-50 px-2 py-1 text-xs"
         >
           {sites.map((s) => (
             <option key={s.id} value={s.id}>
@@ -194,7 +194,7 @@ function CreateStaffForm({ sites, onCreated }: { sites: Site[]; onCreated: () =>
           id="role"
           name="role"
           required
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         >
           {ROLES.map((r) => (
             <option key={r} value={r}>
@@ -212,7 +212,7 @@ function CreateStaffForm({ sites, onCreated }: { sites: Site[]; onCreated: () =>
           id="site_id"
           name="site_id"
           required
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         >
           <option value="">Select a site</option>
           {sites.map((s) => (
@@ -248,7 +248,7 @@ function Field({ label, name, required, type = 'text', placeholder }: any) {
         type={type}
         required={required}
         placeholder={placeholder}
-        className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+        className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
       />
     </div>
   );

@@ -140,7 +140,7 @@ function AgentVoucherSettings({ agentId, onSaved }: { agentId: string; onSaved: 
           type="number"
           value={duration}
           onChange={(e) => setDuration(Number(e.target.value))}
-          className="mt-1 w-24 border border-ink-950/15 bg-paper-50 px-2 py-1.5 text-sm"
+          className="mt-1 w-24 rounded-xl border border-paper-200 bg-paper-50 px-2 py-1.5 text-sm"
         />
       </div>
       <button
@@ -216,7 +216,7 @@ function CreateAgentForm({ sites, onCreated }: { sites: Site[]; onCreated: () =>
           id="site_id"
           name="site_id"
           required
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         >
           <option value="">Select a site</option>
           {sites.map((s) => (
@@ -252,7 +252,7 @@ function Field({ label, name, required, type = 'text', placeholder }: any) {
         type={type}
         required={required}
         placeholder={placeholder}
-        className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+        className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
       />
     </div>
   );

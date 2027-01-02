@@ -66,7 +66,7 @@ export function RequestsInbox({ initialInstallations, initialTickets }: { initia
                       <select
                         defaultValue={inst.status}
                         onChange={(e) => updateInstallationStatus(inst.id, e.target.value)}
-                        className="border border-ink-950/15 bg-paper-50 px-2 py-1 text-xs"
+                        className="rounded-xl border border-paper-200 bg-paper-50 px-2 py-1 text-xs"
                       >
                         {INSTALLATION_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -127,7 +127,7 @@ export function RequestsInbox({ initialInstallations, initialTickets }: { initia
                       <select
                         defaultValue={t.status}
                         onChange={(e) => updateTicketStatus(t.id, e.target.value)}
-                        className="border border-ink-950/15 bg-paper-50 px-2 py-1 text-xs"
+                        className="rounded-xl border border-paper-200 bg-paper-50 px-2 py-1 text-xs"
                       >
                         {TICKET_STATUSES.map((s) => (
                           <option key={s} value={s}>

@@ -127,7 +127,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
             <select
               defaultValue={ticket.status}
               onChange={(e) => patchTicket({ status: e.target.value })}
-              className="mt-2 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+              className="mt-2 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
             >
               {STATUSES.map((s) => (
                 <option key={s} value={s}>
@@ -140,7 +140,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
             <select
               defaultValue={ticket.priority}
               onChange={(e) => patchTicket({ priority: e.target.value })}
-              className="mt-2 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+              className="mt-2 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
             >
               {PRIORITIES.map((p) => (
                 <option key={p} value={p}>
@@ -155,7 +155,7 @@ export function TicketDetail({ ticketId, basePath }: Props) {
                 <select
                   defaultValue={ticket.assigned_to ?? ''}
                   onChange={(e) => patchTicket({ assigned_to: e.target.value || null })}
-                  className="mt-2 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm"
+                  className="mt-2 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm"
                 >
                   <option value="">Unassigned</option>
                   {eligibleStaff.map((s: any) => (
@@ -203,7 +203,7 @@ function AddUpdateForm({ basePath, ticketId, onAdded }: { basePath: string; tick
         rows={2}
         required
         placeholder="Add an update…"
-        className="w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+        className="w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
       />
       <div className="flex items-center justify-between">
         <label className="flex items-center gap-2 text-xs text-ink-800/70">

@@ -48,7 +48,7 @@ export function HotspotRequirementsManager({ initialRequirements }: { initialReq
       </ul>
 
       <form onSubmit={handleAdd} className="mt-4 flex gap-2">
-        <input name="title" required placeholder="e.g. Valid ID" className="flex-1 border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm" />
+        <input name="title" required placeholder="e.g. Valid ID" className="flex-1 rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm" />
         <button type="submit" disabled={submitting} className="rounded-xl bg-signal-500 text-white px-4 py-2 text-sm font-medium disabled:opacity-60">
           Add
         </button>

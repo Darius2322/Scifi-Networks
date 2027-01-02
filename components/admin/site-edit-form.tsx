@@ -77,7 +77,7 @@ export function SiteEditForm({ site, eligibleManagers }: { site: Site; eligibleM
           name="name"
           defaultValue={site.name}
           required
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         />
       </div>
 
@@ -90,7 +90,7 @@ export function SiteEditForm({ site, eligibleManagers }: { site: Site; eligibleM
           name="description"
           rows={2}
           defaultValue={site.description ?? ''}
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         />
       </div>
 
@@ -102,7 +102,7 @@ export function SiteEditForm({ site, eligibleManagers }: { site: Site; eligibleM
           id="manager_id"
           name="manager_id"
           defaultValue={site.manager_id ?? ''}
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         >
           <option value="">Unassigned</option>
           {eligibleManagers.map((m) => (
@@ -121,7 +121,7 @@ export function SiteEditForm({ site, eligibleManagers }: { site: Site; eligibleM
           id="network_status"
           name="network_status"
           defaultValue={site.network_status}
-          className="mt-1.5 w-full border border-ink-950/15 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
+          className="mt-1.5 w-full rounded-xl border border-paper-200 bg-paper-50 px-3 py-2 text-sm focus:border-signal-500"
         >
           <option value="operational">Operational</option>
           <option value="partial_outage">Partial Outage</option>

@@ -51,7 +51,7 @@ export function StaffTaskList({ initialTasks }: { initialTasks: Task[] }) {
               <select
                 value={task.status}
                 onChange={(e) => updateStatus(task.id, e.target.value)}
-                className="border border-ink-950/15 bg-paper-50 px-2 py-1.5 text-xs shrink-0"
+                className="rounded-xl border border-paper-200 bg-paper-50 px-2 py-1.5 text-xs shrink-0"
               >
                 {STATUSES.map((s) => (
                   <option key={s} value={s}>
